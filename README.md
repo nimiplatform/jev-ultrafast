@@ -84,9 +84,12 @@ The real r3 screenshots are `.nimi/local/ui-audit/2026-11-15-r3/01-current-idle.
 
 # Jev Ultrafast for Nimi
 
-**A browser agent with a dynamic, indexed action space**, adapted to run as a Nimi desktop App: an
-Electron Host plus this App-owned Python worker. Upstream: [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT),
-adapted from commit `1231850`.
+**A browser agent with a dynamic, indexed action space**, adapted to run as a Nimi desktop and Web App: an
+Electron Host plus this App-owned Python worker and its `jev.browser.v1` PC workspace. Upstream:
+[browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT), synchronized through commit `cf3c406`.
+
+> [!NOTE]
+> Upstream [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) notes that Jev Ultrafast is now built in as ultrafast mode in [Browser Use](https://github.com/browser-use/browser-use) (`pip install browser-use`, `Agent(task, mode='ultrafast')`) and as the hosted `bu-ultrafast` model in [Browser Use Cloud](https://browser-use.com/ultrafast), while keeping the original Browser Use × TypeSafe repository online. This fork adapts the indexed-element browser agent to Nimi's `text.decide` / `text.generate` runtime, dedicated local Chrome, and `jev.browser.v1` PC workspace.
 
 Give it one goal. A decision model picks an operation, then its element. A text model writes text only
 when the operation is `TYPE_TEXT`. Nimi decides which model answers, for example TypeSafe Jev in the cloud
