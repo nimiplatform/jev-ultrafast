@@ -1,9 +1,9 @@
-// window.jevTransport over the Kit renderer bridge (renderer/transport.ts), alone and under the unchanged
+// window.jevTransport over the Kit renderer bridge (renderer/transport.ts), alone and under the App-owned
 // app.js. The bridge is a fake of Kit's invoke/listenShell; no Electron or worker. Run: node --test tests/
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import vm from 'node:vm';
+import { mountInspector } from '../jev_ultrafast/static/app.js';
 
 import { createJevTransport, WORKER_COMMAND, WORKER_STATE_EVENT } from '../renderer/transport.ts';
 
@@ -20,6 +20,8 @@ function fakeBridge(reply) {
     listening: () => listeners.has(WORKER_STATE_EVENT),
     invoke: async (command, payload) => {
       invocations.push({ command, payload });
+      if (command === 'jev.workspace.status' || command === 'jev.workspace.prepare')
+        return { session: 'ready', provider: 'ready', preparing: false, lastFailure: null };
       return reply(payload);
     },
     listen: async (eventName, handler) => {
@@ -84,7 +86,7 @@ class Element {
   }
 }
 
-test('the unchanged app.js runs on the real transport: state at boot, a stop is not an error', async () => {
+test('the inspector separates readiness from worker state and never submits work on connection Retry', async () => {
   const html = readFileSync(new URL('../jev_ultrafast/static/index.html', import.meta.url), 'utf8');
   const source = readFileSync(new URL('../jev_ultrafast/static/app.js', import.meta.url), 'utf8');
   const idle = {
@@ -101,19 +103,23 @@ test('the unchanged app.js runs on the real transport: state at boot, a stop is 
   const elements = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, new Element(id)]));
   elements.get('scenario').value = 'flights';
   elements.get('stop').hidden = true;
+  elements.get("error").hidden = true;
   const document = {
-    getElementById: (id) => elements.get(id),
+    querySelector: (selector) => elements.get(selector.slice(1)),
     querySelectorAll: () => [],
     createElement: () => new Element('link'),
   };
-  const context = vm.createContext({ document, URL, console, jevTransport: createJevTransport(bridge) });
-  context.window = context;
-  vm.runInContext(source, context, { filename: 'app.js' });
+  mountInspector(document, createJevTransport(bridge));
   await settle();
   assert.equal(bridge.listening(), true);
-  assert.deepEqual(bridge.invocations[0], { command: WORKER_COMMAND, payload: { name: 'state', body: {} } });
+  assert.deepEqual(bridge.invocations.find(call => call.command === WORKER_COMMAND), { command: WORKER_COMMAND, payload: { name: 'state', body: {} } });
   assert.equal(elements.get('goal').value, 'Find flights.');
-  assert.equal(elements.get('status').textContent, 'Ready to explore');
+  assert.equal(elements.get('status').textContent, 'Browser idle · no task');
+  assert.equal(elements.get('workspace-status').textContent, 'Nimi connected');
+  elements.get('workspace-retry').dispatch('click');
+  await settle();
+  assert.equal(bridge.invocations.at(-1).command, 'jev.workspace.prepare');
+  assert.equal(bridge.invocations.filter(call => call.command === WORKER_COMMAND).length, 1, 'connection Retry does not send a worker command');
 
   bridge.emit({ ...idle, status: 'stopped' });
   assert.match(elements.get('status').textContent, /^Stopped/);
@@ -128,4 +134,6 @@ test('the unchanged app.js runs on the real transport: state at boot, a stop is 
   assert.equal(elements.get('error').hidden, false);
   assert.equal(elements.get('error').textContent, failures.auto.message);
   assert.equal(elements.get('status').textContent, 'Paused · needs attention');
+  bridge.emit({...idle,status:'ready'});
+  assert.equal(elements.get('status').textContent, 'Paused · needs attention', 'state observation must not hide a command failure');
 });

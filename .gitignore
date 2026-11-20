@@ -8,6 +8,7 @@ artifacts/
 *.egg-info/
 
 dist/
+dist-web/
 
 # Nimi desktop App (Electron Host, renderer, packaged worker)
 node_modules/
@@ -16,3 +17,12 @@ dist-electron-package/
 dist-python/
 .vite/
 .nimi/local/
+dist-mobile/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json

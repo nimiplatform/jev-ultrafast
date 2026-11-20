@@ -9,7 +9,9 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "jsx": "react-jsx",
+    "allowJs": true,
     "types": ["node"]
   },
-  "include": ["src-electron/**/*.ts", "src-electron/**/*.cts", "renderer/**/*.ts", "vite.config.ts"]
+  "include": ["src-electron/**/*.ts", "src-electron/**/*.cts", "renderer/**/*.ts", "renderer/**/*.tsx", "vite.config.ts", "vite.web.config.ts", "vite.mobile.config.ts", "capacitor.config.ts"]
 }

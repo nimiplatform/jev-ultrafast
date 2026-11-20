@@ -1,5 +1,6 @@
-// Renderer entry. app.js reads window.jevTransport once when it loads, so the transport module is
-// imported (and evaluated) first; the upstream inspector's app.js and style.css are used unchanged.
-import './install-transport.js';
+import { invoke, listenShell } from '@nimiplatform/kit/shell/renderer/bridge';
+import { createJevTransport } from './transport.js';
+import { mountInspector } from '../jev_ultrafast/static/app.js';
 import '../jev_ultrafast/static/style.css';
-import '../jev_ultrafast/static/app.js';
+const dispose = mountInspector(document.body, createJevTransport({invoke, listen:listenShell}));
+if (import.meta.hot) import.meta.hot.dispose(dispose);

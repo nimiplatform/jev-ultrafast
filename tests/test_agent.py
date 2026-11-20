@@ -505,6 +505,37 @@ def test_executor_rejects_a_stale_page_before_browser_input(monkeypatch):
     operation.assert_not_called()
 
 
+def test_observation_waits_for_navigation_without_repeating_input(monkeypatch):
+    import jev_ultrafast.browser as browser
+
+    clock = [0.0]
+    monkeypatch.setattr(browser.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(browser.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    operation = Mock(side_effect=[StalePage("Document is navigating")] * 12 + [page()])
+    monkeypatch.setattr(browser, "browser_operation", operation)
+    instance = browser.Browser.__new__(browser.Browser)
+    instance.session = "owned-session"
+    assert instance.observe(screenshot=False) == page()
+    assert clock[0] > 0.2
+    assert all(call.args[0]["operation"] == "observe" for call in operation.call_args_list)
+
+
+def test_observation_does_not_report_success_when_navigation_never_settles(monkeypatch):
+    import jev_ultrafast.browser as browser
+
+    clock = [0.0]
+    monkeypatch.setattr(browser.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(browser.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    operation = Mock(side_effect=StalePage("Document is navigating"))
+    monkeypatch.setattr(browser, "browser_operation", operation)
+    instance = browser.Browser.__new__(browser.Browser)
+    instance.session = "owned-session"
+    with pytest.raises(StalePage, match="Document is navigating"):
+        instance.observe(screenshot=False)
+    assert 5 <= clock[0] < 5.1
+    assert all(call.args[0]["operation"] == "observe" for call in operation.call_args_list)
+
+
 @pytest.mark.parametrize("response", [{"exceptionDetails": {}}, {"result": {}}])
 def test_interrupted_dropdown_mutation_cannot_be_retried_as_stale(monkeypatch, response):
     import jev_ultrafast.browser as browser

@@ -80,16 +80,18 @@ class Browser:
                 )
             except RuntimeError:
                 pass
-        for attempt in range(10):
+        # A real cross-site navigation can outlast the previous 200 ms window.
+        # Retry only this read; the input was already executed and recorded.
+        deadline = time.monotonic() + 5
+        while True:
             try:
                 return browser_operation(
                     {"operation": "observe", "session": self.session, "screenshot": screenshot}
                 )
             except StalePage:
-                if attempt == 9:
+                if time.monotonic() >= deadline:
                     raise
-                time.sleep(0.02)
-        raise StalePage("Page did not settle")
+                time.sleep(0.05)
 
     def fresh(self, page, action=None):
         if action is not None and action["kind"] in {"click", "select"}:

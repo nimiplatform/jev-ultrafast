@@ -1,0 +1,9 @@
+html { --jev-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --jev-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+body { padding: var(--jev-safe-top) var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) var(--jev-safe-bottom) var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); min-height: 100dvh; }
+.jev-account { top: var(--jev-safe-top); }
+.jev-inspector .toolbar { top: calc(64px + var(--jev-safe-top)); }
+.jev-inspector input, .jev-inspector textarea, .jev-inspector select { font-size: 16px; }
+.jev-inspector button, .jev-account button { min-height: 44px; touch-action: manipulation; }
+.jev-inspector .target { min-width: 32px; min-height: 32px; }
+.jev-export-status { position: fixed; inset: auto 12px calc(12px + var(--jev-safe-bottom)); z-index: 80; padding: 12px 16px; border: 1px solid #c4cfbb; border-radius: 10px; background: #f8faf5; color: #25352a; box-shadow: 0 2px 12px #0002; font-size: 14px; overflow-wrap: anywhere; pointer-events: none; }
+.jev-export-status[hidden] { display: none; }

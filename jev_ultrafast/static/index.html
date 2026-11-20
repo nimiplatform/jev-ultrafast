@@ -13,6 +13,17 @@
       <div class="local"><span class="dot"></span> Jev Ultrafast</div>
     </header>
     <main>
+      <section id="workspace-status-panel" class="workspace-connection" hidden>
+        <div>
+          <strong id="workspace-status" role="status">Checking Nimi connection…</strong>
+          <p id="workspace-provider">Checking PC workspace availability…</p>
+          <details id="workspace-failure" hidden>
+            <summary>Last connection issue</summary>
+            <p id="workspace-failure-reason"></p>
+          </details>
+        </div>
+        <button type="button" id="workspace-retry">Retry connection</button>
+      </section>
       <section class="intro">
         <div>
           <p class="eyebrow">A BROWSER THAT CHOOSES</p>
@@ -74,7 +85,7 @@
           <div class="browser-bar">
             <div class="traffic"><b></b><b></b><b></b></div>
             <span id="url">Dedicated automation browser</span
-            ><span class="live">LIVE</span>
+            ><span class="live">LATEST OBSERVATION</span>
           </div>
           <div class="viewport" id="viewport">
             <div class="empty" id="empty">
@@ -87,7 +98,7 @@
             </div>
             <img
               id="screenshot"
-              alt="Live screenshot of the controlled browser"
+              alt="Latest observed screenshot of the controlled browser"
               hidden
             />
             <div id="targets"></div>

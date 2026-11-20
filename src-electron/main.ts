@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { appendFileSync, mkdirSync } from 'node:fs';
 import { app, BrowserWindow, ipcMain, Menu, protocol, session, webContents } from 'electron';
 import { configureNimiElectronAppHostProfile } from '@nimiplatform/kit/shell/electron/host-profile';
 
@@ -29,6 +30,9 @@ const {
   resolveWorkerLaunch,
   sweepStaleRunDirs,
 } = await import('./worker-host.js');
+const { RemoteBrowserProvider } = await import('./remote-provider.js');
+const { WorkspaceSession, assertWorkspaceRequest } = await import('./workspace-session.js');
+const { WORKSPACE_STATUS_COMMAND, WORKSPACE_PREPARE_COMMAND, WORKSPACE_STATUS_EVENT } = await import('../renderer/workspace-status.mjs');
 
 const APP_ID = 'io.github.nimiplatform.jev-ultrafast';
 const APP_NAME = 'Jev Ultrafast';
@@ -61,6 +65,8 @@ type StateSink = { readonly send: (eventName: string, payload: unknown) => void;
 // Single window: worker state events go to the renderer that sent the latest command.
 let stateSink: StateSink | null = null;
 let workerHost: InstanceType<typeof WorkerHost> | null = null;
+let workspaceSession: InstanceType<typeof WorkspaceSession> | null = null;
+let workspaceSink: StateSink | null = null;
 let quitting = false;
 
 void app.whenReady().then(async () => {
@@ -91,12 +97,43 @@ void app.whenReady().then(async () => {
     log,
   });
   workerHost = host;
+  const diagnosticPath = path.join(IS_PRODUCTION_BUNDLE ? app.getPath('logs') : path.join(appRoot, '.nimi', 'local'), 'jev-host-session.log');
+  const diagnose = (stage: string, failure?: import('../renderer/workspace-status.js').WorkspaceFailure) => {
+    const line = `${new Date().toISOString()} pid=${process.pid} stage=${stage}${failure ? ` reason=${failure.reasonCode} retryable=${failure.retryable}` : ''}`;
+    console.warn(`[jev-ultrafast] ${line}`);
+    try {
+      mkdirSync(path.dirname(diagnosticPath), { recursive: true });
+      appendFileSync(diagnosticPath, line + '\n', 'utf8');
+    } catch { console.warn('[jev-ultrafast] Static session log could not be written.'); }
+  };
+  workspaceSession = new WorkspaceSession({
+    prepareSession: async signal => {
+      if (!bridge) throw new Error('The Nimi App bridge is not registered.');
+      await bridge.prepareSession(signal);
+    },
+    createProvider: (services, changed) => new RemoteBrowserProvider(services, host, changed),
+    diagnose,
+    changed: value => {
+      if (workspaceSink?.destroyed()) workspaceSink = null;
+      workspaceSink?.send(WORKSPACE_STATUS_EVENT, value);
+    },
+  });
+  const workspaceCommand = (prepare: boolean) => ({ payload, sendEvent, event }: {
+    payload: unknown; sendEvent?: (name: string, payload: unknown) => void;
+    event: { sender?: { isDestroyed?(): boolean } };
+  }) => {
+    assertWorkspaceRequest(payload);
+    if (sendEvent) workspaceSink = { send: sendEvent, destroyed: () => event.sender?.isDestroyed?.() === true };
+    return prepare ? workspaceSession!.prepare() : workspaceSession!.snapshot();
+  };
   bridge = registerNimiElectronAppBridge({
     appId: APP_ID,
     allowedRendererUrls,
     assetMediaPlatform: { protocol, webRequest: session.defaultSession.webRequest, webContents },
     ipcMain,
     appCommandHandlers: {
+      [WORKSPACE_STATUS_COMMAND]: workspaceCommand(false),
+      [WORKSPACE_PREPARE_COMMAND]: workspaceCommand(true),
       [WORKER_COMMAND]: ({ payload, sendEvent, event }) => {
         if (sendEvent) {
           const sender = event.sender;
@@ -106,8 +143,10 @@ void app.whenReady().then(async () => {
       },
     },
     // Cancel the running decision or loop and every in-flight AI request of the old session.
-    onSessionInvalidated: () => host.invalidateSession(),
+    onSessionReady: services => workspaceSession?.sessionReady(services),
+    onSessionInvalidated: () => { workspaceSession?.invalidated(); host.invalidateSession(); },
   });
+  void workspaceSession.prepare();
   await createMainWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) void createMainWindow();
@@ -124,6 +163,7 @@ app.on('window-all-closed', () => {
 
 // Close the worker (it closes its automation Chrome and daemon) before the Host exits.
 app.on('before-quit', (event) => {
+  workspaceSession?.close();
   const host = workerHost;
   if (quitting || !host?.running) return;
   event.preventDefault();

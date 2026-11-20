@@ -6,6 +6,8 @@
 /** Must equal WORKER_COMMAND / WORKER_STATE_EVENT in src-electron/worker-host.ts (checked by the tests). */
 export const WORKER_COMMAND = 'jev.worker.command';
 export const WORKER_STATE_EVENT = 'jev.worker.state';
+import { WORKSPACE_STATUS_COMMAND, WORKSPACE_PREPARE_COMMAND, WORKSPACE_STATUS_EVENT } from './workspace-status.mjs';
+import type { WorkspaceStatus } from './workspace-status.js';
 
 export type WorkerState = Record<string, unknown>;
 export type TransportError = Error & { code: string };
@@ -16,7 +18,21 @@ export type RendererBridge = {
 export type JevTransport = {
   readonly command: (name: string, body?: Record<string, unknown>) => Promise<WorkerState>;
   readonly onState: (listener: (state: WorkerState) => void) => () => void;
+  readonly workspaceStatus?: () => Promise<WorkspaceStatus>;
+  readonly prepareWorkspace?: () => Promise<WorkspaceStatus>;
+  readonly onWorkspaceStatus?: (listener: (state: WorkspaceStatus) => void) => () => void;
 };
+
+function workspaceStatus(value: unknown): WorkspaceStatus {
+  if (!isRecord(value) || !['preparing', 'ready', 'unavailable'].includes(String(value.session))
+    || !['preparing', 'ready', 'unavailable'].includes(String(value.provider))
+    || typeof value.preparing !== 'boolean'
+    || !(value.lastFailure === null || (isRecord(value.lastFailure)
+      && typeof value.lastFailure.stage === 'string' && typeof value.lastFailure.reasonCode === 'string'
+      && typeof value.lastFailure.retryable === 'boolean')))
+    throw transportError('host_protocol_error', 'The Host returned an invalid workspace status.');
+  return value as WorkspaceStatus;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -38,6 +54,16 @@ function bridgeFailure(error: unknown): TransportError {
 
 export function createJevTransport(bridge: RendererBridge): JevTransport {
   return Object.freeze({
+    workspaceStatus: async () => workspaceStatus(await bridge.invoke(WORKSPACE_STATUS_COMMAND)),
+    prepareWorkspace: async () => workspaceStatus(await bridge.invoke(WORKSPACE_PREPARE_COMMAND)),
+    onWorkspaceStatus(listener: (state: WorkspaceStatus) => void) {
+      let closed = false;
+      let off: (() => void) | undefined;
+      bridge.listen(WORKSPACE_STATUS_EVENT, event => {
+        if (!closed) listener(workspaceStatus(event.payload));
+      }).then(value => { if (closed) value(); else off = value; }, error => console.error('[jev-ultrafast] cannot subscribe to workspace status', error));
+      return () => { closed = true; off?.(); };
+    },
     async command(name: string, body: Record<string, unknown> = {}): Promise<WorkerState> {
       let reply: unknown;
       try {

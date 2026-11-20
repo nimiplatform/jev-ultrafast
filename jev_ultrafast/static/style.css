@@ -62,6 +62,23 @@ main {
   margin: auto;
   padding: 40px 4% 20px;
 }
+.workspace-connection:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.workspace-connection p { margin: 6px 0 0; font-size: 13px; }
+.workspace-connection details { margin-top: 8px; overflow-wrap: anywhere; font-size: 13px; }
+.workspace-connection button { flex-shrink: 0; min-height: 44px; }
+@media (max-width: 600px) {
+  .workspace-connection:not([hidden]) { align-items: stretch; flex-direction: column; }
+}
 .intro {
   display: flex;
   align-items: center;

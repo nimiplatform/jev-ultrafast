@@ -1,10 +1,16 @@
-// The inspector talks only to an injected transport (provided by the Nimi Host; static/dev-transport.mjs
-// is a dev-only fake for tests):
-//   window.jevTransport.command(name, body) -> Promise<state>, rejecting with an Error carrying .code
-//   window.jevTransport.onState(listener)  -> the worker's state events (start, progress, stop, end)
-const $ = (id) => document.getElementById(id);
-const transport = window.jevTransport;
+// App-owned inspector. Each mounted view captures its own transport and DOM;
+// reconnect creates a new view and only reads the existing PC worker state.
+export function mountInspector(root, transport, { saveTrace } = {}) {
+const document = root.ownerDocument || root;
+const $ = (id) => root.querySelector('#' + id);
+let disposed = false;
+const cleanup = [];
+const on = (element, name, callback) => {
+  element.addEventListener(name, callback);
+  cleanup.push(() => element.removeEventListener(name, callback));
+};
 let state = null,
+  workspaceStatus = null,
   busy = null,
   stopping = false,
   customUrl = "";
@@ -24,7 +30,9 @@ const callCount = (n) => `${n ?? 0} call${n === 1 ? "" : "s"}`;
 const targetText = (decision, probability) =>
   decision?.target_decision === "single_candidate" ? "only option" : percent(probability);
 async function call(name, body = {}) {
+  if (disposed) throw Object.assign(new Error("This view has closed."), {code:"canceled"});
   const data = await transport.command(name, body);
+  if (disposed) throw Object.assign(new Error("This view has closed."), {code:"canceled"});
   state = data;
   render();
   return data;
@@ -55,14 +63,15 @@ function applyScenario() {
 }
 function controls() {
   const locked = Boolean(busy || state?.busy);
+  const sessionUnavailable = typeof transport.workspaceStatus === 'function' && workspaceStatus?.session !== 'ready';
   const live = state?.page && !["done", "blocked"].includes(state.status);
-  $("start").disabled = locked;
+  $("start").disabled = locked || sessionUnavailable;
   $("scenario").disabled = locked;
   $("goal").disabled = locked;
   $("start-url").disabled = locked || $("scenario").value !== "custom";
-  $("choose").disabled = locked || !live;
-  $("execute").disabled = locked || !state?.decision || !live;
-  $("auto").disabled = locked || !live;
+  $("choose").disabled = locked || sessionUnavailable || !live;
+  $("execute").disabled = locked || sessionUnavailable || !state?.decision || !live;
+  $("auto").disabled = locked || sessionUnavailable || !live;
   $("auto").hidden = (busy || state?.busy) === "auto";
   $("stop").hidden = !locked;
   $("stop").disabled = stopping;
@@ -97,7 +106,7 @@ async function perform(name, fn, label) {
   }
 }
 function render() {
-  if (!state) return;
+  if (disposed || !state) return;
   $("helper").textContent = `Text helper · ${state.text_model}`;
   // A DONE goal gets a check mark only when the independent check passed; otherwise it stays the model's claim.
   const doneMark = state.status === "done" && state.verification?.passed === true ? "✓" : "?";
@@ -119,7 +128,7 @@ function render() {
         ? "independent check failed"
         : "not independently verified";
   const labels = {
-    idle: "Ready to explore",
+    idle: "Browser idle · no task",
     ready: "Page observed · ready for a decision",
     predicted: "Choice ready · inspect or execute",
     stopped: "Stopped · choose next or run again to observe afresh",
@@ -128,7 +137,7 @@ function render() {
   };
   // While a command runs, keep its progress label; a reloaded inspector shows the worker's busy command.
   if (!busy)
-    $("status").textContent = state.busy ? `Working · ${state.busy}…` : labels[state.status] || state.status;
+    $("status").textContent = !$("error").hidden ? "Paused · needs attention" : state.busy ? `Working · ${state.busy}…` : labels[state.status] || state.status;
   $("verification").hidden = !check;
   $("verification").className = `verification ${check?.passed === true ? "passed" : check?.passed === false ? "failed" : ""}`;
   $("verification").textContent = check
@@ -195,7 +204,7 @@ function render() {
   );
   controls();
 }
-$("task-form").addEventListener("submit", (event) => {
+on($("task-form"), "submit", (event) => {
   event.preventDefault();
   const scenario = $("scenario").value,
     goal = $("goal").value;
@@ -210,27 +219,27 @@ $("task-form").addEventListener("submit", (event) => {
   }
   perform("start", () => call("start", { url, goal }), "Opening the start URL in the automation browser…");
 });
-$("scenario").addEventListener("change", () => {
+on($("scenario"), "change", () => {
   applyScenario();
   controls();
 });
-$("start-url").addEventListener("input", () => {
+on($("start-url"), "input", () => {
   if ($("scenario").value === "custom") customUrl = $("start-url").value;
 });
-$("choose").addEventListener("click", () =>
+on($("choose"), "click", () =>
   perform("predict", () => call("predict"), "Choosing the operation, then its element…"),
 );
-$("execute").addEventListener("click", () =>
+on($("execute"), "click", () =>
   perform(
     "act",
     () => call("act", { fingerprint: state.page.fingerprint }),
     "Executing the choice…",
   ),
 );
-$("auto").addEventListener("click", () =>
+on($("auto"), "click", () =>
   perform("auto", () => call("auto", { pace: $("pace").checked }), "Running…"),
 );
-$("stop").addEventListener("click", () => {
+on($("stop"), "click", () => {
   if (stopping) return;
   stopping = true;
   $("status").textContent = "Stopping · a late model result will be discarded…";
@@ -246,12 +255,12 @@ $("stop").addEventListener("click", () => {
     (error) => showError(error?.message || String(error)),
   );
 });
-$("overlays").addEventListener("change", () => {
+on($("overlays"), "change", () => {
   $("targets").hidden = !$("overlays").checked;
 });
-$("choices").addEventListener("pointerover", (event) => {
+on($("choices"), "pointerover", (event) => {
   const id = event.target.closest("[data-action]")?.dataset.action;
-  document
+  root
     .querySelectorAll(".target")
     .forEach((t) =>
       t.classList.toggle(
@@ -260,8 +269,8 @@ $("choices").addEventListener("pointerover", (event) => {
       ),
     );
 });
-$("choices").addEventListener("pointerleave", () =>
-  document
+on($("choices"), "pointerleave", () =>
+  root
     .querySelectorAll(".target")
     .forEach((t) =>
       t.classList.toggle(
@@ -270,16 +279,14 @@ $("choices").addEventListener("pointerleave", () =>
       ),
     ),
 );
-$("download").addEventListener("click", () => {
+on($("download"), "click", () => {
   const { page, ...rest } = state;
+  const text = JSON.stringify({ ...rest, page: { ...page, screenshot: undefined } }, null, 2);
+  // Native saving owns this completed snapshot across a system picker and a
+  // Runtime reconnect. It never reads from a later inspector or submits work.
+  if (saveTrace) { void saveTrace(text); return; }
   const blob = new Blob(
-    [
-      JSON.stringify(
-        { ...rest, page: { ...page, screenshot: undefined } },
-        null,
-        2,
-      ),
-    ],
+    [text],
     { type: "application/json" },
   );
   const url = URL.createObjectURL(blob);
@@ -292,16 +299,45 @@ $("download").addEventListener("click", () => {
 if (!transport) {
   $("status").textContent = "Cannot reach the local worker";
 } else {
-  transport.onState((next) => {
+  if (typeof transport.workspaceStatus === 'function') {
+    $("workspace-status-panel").hidden = false;
+    const renderWorkspaceStatus = (value) => {
+      if (disposed) return;
+      workspaceStatus = value;
+      $("workspace-status").textContent = value.session === 'ready' ? 'Nimi connected'
+        : value.session === 'preparing' ? 'Connecting to Nimi…' : 'Nimi connection unavailable';
+      $("workspace-provider").textContent = value.provider === 'ready' ? 'PC workspace available to permitted Web and Android clients.'
+        : value.provider === 'preparing' ? 'Registering the PC workspace…' : 'PC workspace unavailable. Retry the connection here.';
+      $("workspace-retry").disabled = value.preparing || (value.session === 'ready' && value.provider === 'ready');
+      $("workspace-retry").textContent = value.preparing ? 'Connecting…' : 'Retry connection';
+      $("workspace-failure").hidden = !value.lastFailure;
+      $("workspace-failure-reason").textContent = value.lastFailure
+        ? `${value.lastFailure.stage}: ${value.lastFailure.reasonCode}` : '';
+      controls();
+    };
+    const workspaceError = error => renderWorkspaceStatus({ session: 'unavailable', provider: 'unavailable', preparing: false,
+      lastFailure: { stage: 'workspace-status', reasonCode: error?.reasonCode || error?.code || 'workspace-unavailable' } });
+    cleanup.push(transport.onWorkspaceStatus(renderWorkspaceStatus));
+    on($("workspace-retry"), 'click', () => {
+      $("workspace-retry").disabled = true;
+      transport.prepareWorkspace().then(renderWorkspaceStatus, workspaceError);
+    });
+    transport.workspaceStatus().then(renderWorkspaceStatus, workspaceError);
+  }
+  cleanup.push(transport.onState((next) => {
+    if (disposed) return;
     state = next;
     render();
-  });
+  }));
   transport.command("state").then(
     (initial) => {
+      if (disposed) return;
       state = initial;
       if (state.goal) {
         $("scenario").value = state.scenario || "custom";
         $("goal").value = state.goal;
+        customUrl = state.start_url || "";
+        $("start-url").value = customUrl;
       } else {
         applyScenario();
       }
@@ -311,4 +347,7 @@ if (!transport) {
       $("status").textContent = "Cannot reach the local worker";
     },
   );
+}
+
+return () => { disposed = true; for (const off of cleanup) off(); };
 }

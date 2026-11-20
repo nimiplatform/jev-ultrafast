@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import vm from "node:vm";
+import { mountInspector } from "../jev_ultrafast/static/app.js";
 
 import { createFakeTransport } from "../jev_ultrafast/static/dev-transport.mjs";
 
@@ -22,34 +22,37 @@ class Element {
     if (!this.listeners.has(type)) this.listeners.set(type, []);
     this.listeners.get(type).push(listener);
   }
+  removeEventListener(type, listener) {
+    this.listeners.set(type, (this.listeners.get(type) || []).filter(item => item !== listener));
+  }
   dispatch(type) {
     for (const listener of this.listeners.get(type) || []) listener({ preventDefault() {}, target: this });
   }
 }
 
-async function boot(transport) {
+async function boot(transport, options) {
   const elements = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, new Element(id)]));
   elements.get("scenario").value = "flights";
   elements.get("overlays").checked = true;
   elements.get("stop").hidden = true;
+  elements.get("error").hidden = true;
   const document = {
-    getElementById(id) {
+    querySelector(selector) {
+      const id = selector.slice(1);
       if (!elements.has(id)) throw new Error(`app.js reads #${id}, which index.html does not define`);
       return elements.get(id);
     },
     querySelectorAll: () => [],
     createElement: () => new Element("download-link"),
   };
-  const context = vm.createContext({ document, URL, console, jevTransport: transport });
-  context.window = context;
-  vm.runInContext(source, context, { filename: "app.js" });
+  elements.dispose = mountInspector(document, transport, options);
   await settle();
   return elements;
 }
 
 test("app.js uses only the injected transport, never an HTTP API or token", () => {
   assert.doesNotMatch(source, /fetch\(|\/api\/|X-Demo-Token|demo-token/);
-  assert.match(source, /window\.jevTransport/);
+  assert.match(source, /export function mountInspector/);
 });
 
 test("the initial state supplies the presets; flights uses a future date", async () => {
@@ -58,7 +61,7 @@ test("the initial state supplies the presets; flights uses a future date", async
   assert.equal(transport.calls[0].name, "state");
   assert.equal(el.get("goal").value, transport.state.presets.flights.goal);
   assert.equal(el.get("start-url").value, "https://www.google.com/travel/flights?hl=en");
-  assert.equal(el.get("status").textContent, "Ready to explore");
+  assert.equal(el.get("status").textContent, "Browser idle · no task");
 });
 
 test("presets start through the preset command; a custom start needs an http(s) URL", async () => {
@@ -123,4 +126,48 @@ test("a single-candidate target shows no invented probability", async () => {
   await settle();
   assert.match(el.get("history").innerHTML, /only option/);
   assert.doesNotMatch(el.get("history").innerHTML + el.get("choices").innerHTML, /NaN/);
+});
+
+test("retiring a view removes controls and does not restart or stop its PC task", async () => {
+  const transport = createFakeTransport();
+  const view = await boot(transport);
+  view.get("task-form").dispatch("submit");
+  await settle();
+  const before = transport.calls.length;
+  view.dispose();
+  view.get("auto").dispatch("click");
+  view.get("stop").dispatch("click");
+  await settle();
+  assert.equal(transport.calls.length, before);
+});
+
+test("reopening a custom task preserves its original start URL without navigation", async () => {
+  const base = createFakeTransport();
+  await base.command('start', {url:'https://example.com/',goal:'Read the next page.'});
+  const initial = {...base.state,start_url:'https://example.com/',page:{...base.state.page,url:'https://www.iana.org/help/example-domains'}};
+  const commands=[];
+  const view=await boot({onState:()=>()=>{},command:async name=>{commands.push(name);return initial;}});
+  assert.equal(view.get('start-url').value,'https://example.com/');
+  assert.equal(view.get('goal').value,'Read the next page.');
+  assert.deepEqual(commands,['state']);
+  view.dispose();
+});
+
+test('system export captures the old trace before its inspector is retired', async () => {
+  const transport = createFakeTransport();
+  await transport.command('start', {url:'https://example.com/',goal:'Original trace 中文'});
+  let captured, finish;
+  const view = await boot(transport, {saveTrace: async text => {
+    captured = JSON.parse(text);
+    await new Promise(resolve => { finish = resolve; });
+  }});
+  const before = transport.calls.length;
+  view.get('download').dispatch('click');
+  view.dispose();
+  assert.equal(captured.goal, 'Original trace 中文');
+  assert.equal(captured.page.screenshot, undefined);
+  assert.equal(transport.calls.length, before);
+  finish();
+  await settle();
+  assert.equal(transport.calls.length, before);
 });

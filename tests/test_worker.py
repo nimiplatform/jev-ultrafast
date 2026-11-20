@@ -204,6 +204,7 @@ def host():
 def test_non_ascii_goal_round_trips_as_strict_utf8(host):
     response = host.start()
     assert response["state"]["goal"] == GOAL
+    assert response["state"]["start_url"] == "https://example.test/"
     raw = next(line for line in host.raw if line.startswith(b'{"type":"response","id":1,'))
     assert GOAL.encode("utf-8") in raw and "搜索".encode("utf-8") in raw  # Raw UTF-8, not \u escapes.
     raw.decode("utf-8", "strict")
