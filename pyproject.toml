@@ -7,7 +7,7 @@ license = "MIT"
 requires-python = ">=3.12"
 # No model client: AI requests go to the Nimi Host through the worker protocol.
 # websockets closes the dedicated Chrome gracefully; its version is the one browser-harness pins.
-dependencies = ["browser-harness==0.1.13", "websockets>=15,<16"]
+dependencies = ["browser-harness==0.1.13.1", "websockets>=15,<16"]
 
 [project.scripts]
 jev-worker = "jev_ultrafast.worker:main"
