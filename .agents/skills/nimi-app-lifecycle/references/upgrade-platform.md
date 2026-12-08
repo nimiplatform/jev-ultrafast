@@ -1,17 +1,17 @@
 # Platform upgrade
 
-Wave D1 establishes a **single mainline dependency contract** declared in `@nimiplatform/app-tools` `nimiScaffoldVersions` (`@nimiplatform/sdk`, `@nimiplatform/app-shell`, plus `@nimiplatform/kit` for `native` hosts or optional Kit UI/loopback OpenAI bridge) and exact `@nimiplatform/nimi-coding`. Historical multi-RC compatibility matrices and `retainMatchingHostFiles` are retired.
+Nimi Apps use a **single mainline dependency contract** declared in `@nimiplatform/app-tools` `nimiScaffoldVersions` (`@nimiplatform/sdk`, `@nimiplatform/app-shell`, plus `@nimiplatform/kit` for `native` hosts or optional Kit UI/loopback OpenAI bridge) and exact `@nimiplatform/nimi-coding`. Historical multi-RC compatibility matrices and `retainMatchingHostFiles` are retired.
 
 ## Migrating to `nimi.app.yaml` v2 and `@nimiplatform/app-shell`
 
-Pre-v1 Wave D1 is a clean zero-legacy hard cut (`scaffoldVersion: 2026-12-07.app-shell-v2`, `lockVersion: 5`):
+`nimi.app.yaml` v2 (`scaffoldVersion: 2026-12-07.app-shell-v2`, `lockVersion: 5`) is a clean zero-legacy cutover:
 
 1. **Migrate `nimi.app.yaml` to `schema_version: 2`**:
    - Replace `platform` with multi-carrier `carriers` (e.g., `[managed-web]`, `[native]`, `[web]`, or `[managed-web, web]`).
    - Move `display_name` and `summary` into `locales.en.{display_name, summary}`; remove top-level `version` (`package.json` is the sole version source), `required_standardized_feature_refs`, `capability_contract_refs`, `remote_access.wake_on_demand`, and `metadata.readme` / `metadata.summary`.
    - Keep `storage_policy` (do not rename to `storage`).
    - Declare `ai_slots` (with deterministic `slot_id`, `capability_contract`, optional `local_only`, `allowed_routes`), `surface_tone` (`light | dark | auto`), `access_mode` (`auth-required | guest-preview`), optional `remote_access` (`direct | pc-app-tunnel` with explicit `routes` allowlist), and `build` (`output_dir` defaults to `dist/renderer`; `build.targets` and `build.test_command` are optional for `native`).
-2. **Remove retired Wave-0 `.nimi` files**:
+2. **Remove retired legacy `.nimi` files**:
    - Delete `.nimi/app-scaffold/intent.json`, `.nimi/scaffold.lock.json`, `.nimi/config/app-identity.yaml`, `.nimi/config/build-profile.yaml`, `.nimi/admission/submission.yaml`, and `.nimi/contracts/scaffold-boundary.yaml`. `nimi-app check`/`sync`/`init` fail closed if any of these remain.
 3. **Migrate UI & session wiring to `@nimiplatform/app-shell`**:
    - Mount `<nimi-shell>`, `<nimi-status-pill>`, and `<nimi-model-pill slot-id="<id>">` (never `slot=`).

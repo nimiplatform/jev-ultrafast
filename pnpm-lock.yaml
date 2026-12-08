@@ -5,11 +5,11 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@nimiplatform/app-tools': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz
-  '@nimiplatform/app-shell': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz
-  '@nimiplatform/kit': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz
-  '@nimiplatform/kit-protected-local-win32-x64': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz
-  '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz
+  '@nimiplatform/app-tools': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz
+  '@nimiplatform/app-shell': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz
+  '@nimiplatform/kit': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz
+  '@nimiplatform/kit-protected-local-win32-x64': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz
+  '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz
 
 importers:
 
@@ -28,14 +28,14 @@ importers:
         specifier: 8.6.0
         version: 8.6.0
       '@nimiplatform/app-shell':
-        specifier: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz
-        version: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz(@capacitor/app@8.1.2(@capacitor/core@8.6.0))(@capacitor/browser@8.0.5(@capacitor/core@8.6.0))(@capacitor/core@8.6.0)(@grpc/grpc-js@1.14.7)
+        specifier: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz
+        version: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz(@capacitor/app@8.1.2(@capacitor/core@8.6.0))(@capacitor/browser@8.0.5(@capacitor/core@8.6.0))(@capacitor/core@8.6.0)(@grpc/grpc-js@1.14.7)
       '@nimiplatform/kit':
-        specifier: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz
-        version: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(electron@45.4.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.5(@types/node@24.19.2))
+        specifier: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz
+        version: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(electron@45.4.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.5(@types/node@24.19.2))
       '@nimiplatform/sdk':
-        specifier: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz
-        version: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
+        specifier: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz
+        version: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -50,8 +50,8 @@ importers:
         specifier: ^20.3.0
         version: 20.3.0
       '@nimiplatform/app-tools':
-        specifier: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz
-        version: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz
+        version: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@nimiplatform/nimi-coding':
         specifier: 0.7.1
         version: 0.7.1
@@ -631,8 +631,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
 
-  '@nimiplatform/app-shell@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz':
-    resolution: {integrity: sha512-Fy0WJK79hLFVrmSKx2Rx5Efu61t9IKtUZn8rStiRU3Ge8jbgsReyrDlORsglhoOD7vDWHVPZ40VYqARybYRXng==, tarball: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz}
+  '@nimiplatform/app-shell@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz':
+    resolution: {integrity: sha512-KjLrE9IfCqtkDK6WD2zAW2vVrGXNx0acq1lFk+DhpoXAIriu2WNM8oc8D9unsdrDvY5QxrD9i5Hm2ZiREBMOkQ==, tarball: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz}
     version: 0.24.0-rc.32
     peerDependencies:
       '@capacitor/app': ^8.0.0
@@ -646,8 +646,8 @@ packages:
       '@capacitor/core':
         optional: true
 
-  '@nimiplatform/app-tools@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz':
-    resolution: {integrity: sha512-3NgGnqQqjSIqzFm3Au3BW4KyO/iPOVpb64uM5Ddn7oO/mncdNJe0PeG2l5ZYwduAvQIUIfBied1tNnRLAhsTZg==, tarball: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz}
+  '@nimiplatform/app-tools@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz':
+    resolution: {integrity: sha512-5H6tVy7n3gt4puMBIYyf3sySEv1Kvmw4Zwa1sA6tKmKbkG72A53w9R5e9jejsEW53PfVK3dy8MnzUQQ7W4B3Mw==, tarball: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz}
     version: 0.16.0-rc.37
     engines: {node: '>=24.22.3 <25.0.0'}
     hasBin: true
@@ -663,14 +663,14 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
-  '@nimiplatform/kit-protected-local-win32-x64@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz':
-    resolution: {integrity: sha512-hOwBjOU+DwClkwUx2DI+DTXtCYLSZBFO34MQLLl0SVw6lj86qScuzljMy6smuWGMiIvVglsi0mEU9LULLzU7Gg==, tarball: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz}
+  '@nimiplatform/kit-protected-local-win32-x64@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz':
+    resolution: {integrity: sha512-hOwBjOU+DwClkwUx2DI+DTXtCYLSZBFO34MQLLl0SVw6lj86qScuzljMy6smuWGMiIvVglsi0mEU9LULLzU7Gg==, tarball: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz}
     version: 0.24.0-rc.32
     cpu: [x64]
     os: [win32]
 
-  '@nimiplatform/kit@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz':
-    resolution: {integrity: sha512-oh4E2f4tFbyLtH6c2XRF427SRJtSoRdc2vfGtxVEbl8joBzazqYghnAyt1C5GEwAyl/lUepsipIvBNk3DD/H6Q==, tarball: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz}
+  '@nimiplatform/kit@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz':
+    resolution: {integrity: sha512-Fkt7gUQ97qlzwdbusGgS3FHD6HxwAL7tz+649RpOkwhsoU/4pbKIX+Kx2Ya9mAZW+e5ctnyP9bg9Aa3pgn1xMQ==, tarball: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz}
     version: 0.24.0-rc.32
     peerDependencies:
       electron: ^45.4.1
@@ -695,8 +695,8 @@ packages:
     engines: {node: '>=24.0.0', pnpm: '>=10.0.0'}
     hasBin: true
 
-  '@nimiplatform/sdk@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz':
-    resolution: {integrity: sha512-qnPv7+zzhpwDOpfSSo1ekWCGJ/+NKJZzCFCvBqGkdl57dBO8GHqMu0jspLKKYwsHhB2Ea2s1NKcfqPSdsLLR4Q==, tarball: file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz}
+  '@nimiplatform/sdk@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz':
+    resolution: {integrity: sha512-DsmB3Ll9WBy2/1KVjjP62QnuToB8DzbXY7VPuliKPz8e5VUlDMmXJEUasAXfG3e87w2rP0HBeoO5lZ3mLcdUTQ==, tarball: file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz}
     version: 0.24.0-rc.20
     peerDependencies:
       '@grpc/grpc-js': ^1.14.4
@@ -2795,9 +2795,9 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@nimiplatform/app-shell@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-shell-0.24.0-rc.32.tgz(@capacitor/app@8.1.2(@capacitor/core@8.6.0))(@capacitor/browser@8.0.5(@capacitor/core@8.6.0))(@capacitor/core@8.6.0)(@grpc/grpc-js@1.14.7)':
+  '@nimiplatform/app-shell@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-shell-0.24.0-rc.32.tgz(@capacitor/app@8.1.2(@capacitor/core@8.6.0))(@capacitor/browser@8.0.5(@capacitor/core@8.6.0))(@capacitor/core@8.6.0)(@grpc/grpc-js@1.14.7)':
     dependencies:
-      '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
+      '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
     optionalDependencies:
       '@capacitor/app': 8.1.2(@capacitor/core@8.6.0)
       '@capacitor/browser': 8.0.5(@capacitor/core@8.6.0)
@@ -2805,7 +2805,7 @@ snapshots:
     transitivePeerDependencies:
       - '@grpc/grpc-js'
 
-  '@nimiplatform/app-tools@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-app-tools-0.16.0-rc.37.tgz(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@nimiplatform/app-tools@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-app-tools-0.16.0-rc.37.tgz(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@napi-rs/image': 1.16.0
       pngjs: 7.0.0
@@ -2818,13 +2818,13 @@ snapshots:
   '@nimiplatform/kit-protected-local-darwin-arm64@0.24.0-rc.32':
     optional: true
 
-  '@nimiplatform/kit-protected-local-win32-x64@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz':
+  '@nimiplatform/kit-protected-local-win32-x64@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz':
     optional: true
 
-  '@nimiplatform/kit@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-0.24.0-rc.32.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(electron@45.4.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.5(@types/node@24.19.2))':
+  '@nimiplatform/kit@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-0.24.0-rc.32.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(electron@45.4.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.5(@types/node@24.19.2))':
     dependencies:
       '@grpc/grpc-js': 1.14.7
-      '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
+      '@nimiplatform/sdk': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)
       '@radix-ui/react-avatar': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dialog': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-popover': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2846,7 +2846,7 @@ snapshots:
       wlipsync: 1.3.1
     optionalDependencies:
       '@nimiplatform/kit-protected-local-darwin-arm64': 0.24.0-rc.32
-      '@nimiplatform/kit-protected-local-win32-x64': file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz
+      '@nimiplatform/kit-protected-local-win32-x64': file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz
       electron: 45.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -2862,7 +2862,7 @@ snapshots:
       typescript: 5.9.3
       yaml: 2.9.1
 
-  '@nimiplatform/sdk@file:../../.local/nimi-packages/dev-v7-wave-r6/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)':
+  '@nimiplatform/sdk@file:../../.local/nimi-packages/dev-e5aab10a5/nimiplatform-sdk-0.24.0-rc.20.tgz(@grpc/grpc-js@1.14.7)':
     dependencies:
       '@protobuf-ts/runtime': 2.11.1
     optionalDependencies:
