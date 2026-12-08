@@ -1,11 +1,49 @@
 import { registerPlugin } from '@capacitor/core';
-import { createMobileNimiAppSession } from '@nimiplatform/kit/auth/app/mobile';
-import type { NimiRemoteAppConfig } from '@nimiplatform/kit/core/app-session';
+import {
+  createMobileNimiAppSession,
+  ensureNimiShellMounted,
+  registerNimiShellElements,
+  type NimiRemoteAppConfig,
+} from '@nimiplatform/app-shell/mobile';
 import { mountRemoteJev } from './remote-app.js';
 import { saveMobileTrace, type TraceFiles } from './mobile-export.js';
 import './mobile.css';
 
 declare const __NIMI_APP_MOBILE_CONFIG__: Omit<NimiRemoteAppConfig, 'fetch'>;
+
+if (typeof document !== 'undefined' && !document.getElementById('nimi-shell-bootstrap')) {
+  const script = document.createElement('script');
+  script.type = 'application/json';
+  script.id = 'nimi-shell-bootstrap';
+  script.textContent = JSON.stringify({
+    appId: __NIMI_APP_MOBILE_CONFIG__.appId,
+    displayName: 'Jev Ultrafast',
+    surfaceTone: 'light',
+    accessMode: 'auth-required',
+    carrier: 'mobile',
+    aiSlots: [
+      {
+        slotId: 'decide',
+        capabilityContract: 'text.decide',
+        label: 'Action Decision Model',
+        required: true,
+      },
+      {
+        slotId: 'main',
+        capabilityContract: 'text.generate',
+        label: 'Field Writer Model',
+        required: true,
+      },
+    ],
+  });
+  document.head.appendChild(script);
+}
+
+registerNimiShellElements();
+const shell = ensureNimiShellMounted(document);
+const session = createMobileNimiAppSession(__NIMI_APP_MOBILE_CONFIG__);
+shell?.attachSession(session, { autoStart: true });
+
 const files = registerPlugin<TraceFiles>('JevFiles');
 const status = document.createElement('p');
 status.className = 'jev-export-status';
@@ -23,10 +61,19 @@ const saveTrace = async (text: string) => {
     status.textContent = `Saved ${result.name} (${result.bytesWritten.toLocaleString()} bytes).`;
   } catch (error) {
     const failure = error as { code?: string; message?: string };
-    status.textContent = failure.code === 'JEV_EXPORT_CANCELED'
-      ? 'Saving was canceled. The PC task is unchanged.'
-      : failure.message || 'The trace could not be saved. Check the selected destination.';
-  } finally { exporting = false; }
+    status.textContent =
+      failure.code === 'JEV_EXPORT_CANCELED'
+        ? 'Saving was canceled. The PC task is unchanged.'
+        : failure.message || 'The trace could not be saved. Check the selected destination.';
+  } finally {
+    exporting = false;
+  }
 };
-const dispose = mountRemoteJev(createMobileNimiAppSession(__NIMI_APP_MOBILE_CONFIG__), saveTrace);
-if (import.meta.hot) import.meta.hot.dispose(() => { dispose(); status.remove(); });
+const dispose = mountRemoteJev(saveTrace);
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    dispose();
+    session.dispose();
+    status.remove();
+  });
+}
