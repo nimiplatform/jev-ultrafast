@@ -1,31 +1,23 @@
 # Jev Ultrafast
 
-Give Jev Ultrafast one browser task and watch it choose and perform steps in a dedicated Chrome window. It can click, enter text, select options and scroll while reporting its progress.
+Give a dedicated browser on your Windows PC a goal, review the next click or text entry, and inspect the page that comes back. The Web client lets you operate the same running desktop workspace.
 
-## Start a task
+## Try a task
 
-Install Google Chrome, open the App from Nimi Home and configure Nimi's text-decision and text-generation capabilities. Enter a clear goal and use **Start** to begin. Watch the dedicated browser and stop the task when you need to take over.
+1. Keep Nimi Home running, install Google Chrome on the PC, and open the Jev Ultrafast desktop App. For the Web client, sign in with the same Nimi account and allow the specific desktop workspace operations you need in Home’s Integrations page.
+2. Open **AI models** in the Web client or the App’s **AI Models** in Home. Choose a decision model and a text model, or apply the models already selected on this PC. The decision model ranks the available actions and targets. The text model supplies a value when a field needs typing.
+3. Try **Reading room · fixture** for an offline example. Enter a goal, select **Start**, then **Choose next**. Read the selected target and its score before choosing **Execute choice**. The page title and action trail show what actually happened.
 
-The PC App shows its Nimi connection and remote workspace availability separately from the browser task. If either connection is unavailable, use **Retry connection** and inspect the current task before continuing. The last connection reason remains available under **Last connection issue**.
+Use **Start URL · your goal** for an HTTP or HTTPS page. **Run automatically** continues through steps when your workspace grants this permission. **Stop** discards pending decisions. An action already performed on a site can have lasting effects.
 
-The App opens its own Chrome profile; it does not control your existing personal browser. Website access, sign-in and available page controls can limit what a task can complete.
+## Sessions and data
 
-## Web preview
+The desktop App owns the temporary Chrome profile, browser task and downloads. It keeps your personal Chrome profile separate. When you select a cloud model, observed page text, controls, recent actions and your goal are sent to that provider through Nimi. Avoid entering passwords or other private information into tasks that use cloud processing.
 
-Keep Jev Ultrafast and Nimi Home open on your PC. Sign in to the Web console with the same Nimi account, confirm a new source in Home when requested, and allow it to use **Jev Ultrafast PC browser workspace** in Home’s Integrations page. Configure this App’s models in Nimi Home.
+Refreshing the Web client reads the task still running on your PC. Reconnecting restores an unsubmitted goal within the signed-in view. Signing out clears that Web draft. Closing the desktop workspace ends the task and removes its temporary browser data. Use **Export trace** before closing to save a JSON record without screenshots.
 
-The console shares the current dedicated-browser task, including page screenshots, visible field values, decisions and the action trail. **Choose next** asks the model; **Execute choice** performs that reviewed action. **Run automatically** continues the App’s loop, and **Stop** requests a stop and discards late model results. Browser actions already performed cannot be rolled back by Stop.
+## Check the result
 
-Disconnecting this console leaves the PC task running. Reconnect to inspect its existing state before choosing another action. Closing the PC App ends its worker and dedicated Chrome; task execution does not automatically resume. Use **Export trace** to keep the action trail before replacing or closing the task. An expired or uncertain command result never means an action did not happen.
+A model can select the wrong link or report completion too early, especially on multi-step tasks. Inspect the resulting page and the action trail. The original built-in goals also check the final page. Edited goals need your own review. Choose a visible HTML control. Pop-ups, frames, canvas controls and file uploads are outside the current browser action set.
 
-## Android test build
-
-An Android test build can provide the same PC workspace using its own Nimi sign-in and Home source confirmation. It needs the PC App to remain open; the phone does not run the automated Chrome or models. **Export trace** uses Android's system Save screen. Returning from another app reconnects and reads the existing task, so inspect its state before choosing another action. The current local test build has been exercised in an Android emulator for login, a real navigation task, reconnect and system Save. It is not a public release; other devices, networks and action types retain their separate test limits.
-
-## Review the outcome
-
-A task marked done reflects the agent's decision. Inspect the actual page and result yourself before relying on completion. Browser actions can change website data; use goals whose consequences you understand. Interrupted work is not automatically replayed.
-
-AI decisions follow the configured Nimi Local or Cloud route. Relevant page text and the task goal may be sent to the selected cloud service. Keep sensitive information out of tasks unless you intend that processing.
-
-For help, report the goal, observed step and error to the App provider, removing private page content.
+If a workspace is unavailable, check the desktop App, its Home integration permissions and the PC connection. Report a problem through [Jev Ultrafast support](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the visible error.

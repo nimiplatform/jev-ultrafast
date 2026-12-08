@@ -1,4 +1,4 @@
-Current local iteration is **0.1.4**, using SDK 0.24.0-rc.2, Kit **0.24.0-rc.4** / native 0.24.0-rc.1, App Tools 0.16.0-rc.2 and Nimi Coding 0.7.0. The complete `integration-20261114-android-http-rc.4` cohort is retained under `.nimi/local/packages/`; only Kit's override changed, while SDK/native/App Tools keep the earlier frozen RC.2 bytes. The Kit declaration remains `^0.24.0-rc.1`, with rc.4 selected explicitly by the workspace override and lockfile. Electron is 45.3.2. This is development work, not a public release. Earlier versioned notes retain their original scope. Home uses root `NIMI_APP.md`.
+The Windows Electron development build of Jev Ultrafast 0.1.4 uses App Tools 0.16.0-rc.36, SDK 0.24.0-rc.19, Kit and its Windows native package 0.24.0-rc.31, and Nimi Coding 0.7.1. The pnpm workspace overrides resolve the four platform packages from the shared local PC development tarballs. Run `pnpm install --frozen-lockfile` with those archives available. Home displays the introduction in `NIMI_APP.md`.
 
 ## Web iteration — 2026-11-14
 
@@ -86,7 +86,7 @@ The real r3 screenshots are `.nimi/local/ui-audit/2026-11-15-r3/01-current-idle.
 
 **A browser agent with a dynamic, indexed action space**, adapted to run as a Nimi desktop and Web App: an
 Electron Host plus this App-owned Python worker and its `jev.browser.v1` PC workspace. Upstream:
-[browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT), synchronized through commit `cf3c406`.
+[browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT), synchronized through commit `86e0096bf0`.
 
 > [!NOTE]
 > Upstream [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) notes that Jev Ultrafast is now built in as ultrafast mode in [Browser Use](https://github.com/browser-use/browser-use) (`pip install browser-use`, `Agent(task, mode='ultrafast')`) and as the hosted `bu-ultrafast` model in [Browser Use Cloud](https://browser-use.com/ultrafast), while keeping the original Browser Use × TypeSafe repository online. This fork adapts the indexed-element browser agent to Nimi's `text.decide` / `text.generate` runtime, dedicated local Chrome, and `jev.browser.v1` PC workspace.

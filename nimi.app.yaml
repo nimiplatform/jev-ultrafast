@@ -1,22 +1,131 @@
+schema_version: 2
 app_id: io.github.nimiplatform.jev-ultrafast
-display_name: Jev Ultrafast
-version: 0.1.4
+public_slug: jev-ultrafast
 profile: standalone
 manifest_role: submitted-input
+carriers:
+  - native
+  - web
+  - mobile
+surface_tone: light
+access_mode: auth-required
+locales:
+  en:
+    display_name: Jev Ultrafast
+    summary: Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client.
+  zh:
+    display_name: Jev Ultrafast
+    summary: 给电脑浏览器一个目标，检查模型选中的控件以及每次操作后的页面变化。取得权限后，也可以在网页端接着查看同一任务。
 app_access:
   - runtime.consume
   - integration.provide
   - integration.consume
-capability_contract_refs:
-  - text.decide
-  - text.generate
-required_standardized_feature_refs: []
+ai_slots:
+  - slot_id: decide
+    capability_contract: text.decide
+    label: Action Decision Model
+    description: Ranks numbered page controls and chooses the next browser action.
+    required: true
+  - slot_id: main
+    capability_contract: text.generate
+    label: Field Writer Model
+    description: Writes text for form fields when the agent types into a page.
+    required: true
 storage_policy:
   kind: nimi-mediated-default
+build:
+  output_dir: dist-web
+  build_command: pnpm run build:web:release
+  test_command: pnpm run test:app
+  targets:
+    windows-x86_64:
+      build_command: pnpm run build:electron:production
+      payload_path: dist-electron-package/jev-ultrafast-shell-win32-x64
+      runtime_entry: payload/jev-ultrafast-shell.exe
+    web:
+      build_command: pnpm run build:web:release
+      payload_path: dist-web
+      runtime_entry: payload/index.html
 metadata:
-  summary: A browser agent for one goal. Each step is chosen with Nimi text.decide and field text is written with Nimi text.generate, both configured in Nimi. It drives a dedicated local Chrome that it starts and stops itself; Google Chrome must be installed.
   icon: assets/app-icon.png
   release_notes: RELEASE_NOTES.md
+  author: Browser Use & Jev Ultrafast contributors
+  homepage_url: https://github.com/nimiplatform/jev-ultrafast
+  support_url: https://github.com/nimiplatform/jev-ultrafast/issues
+  storefront:
+    schema_version: 2
+    default_locale: en
+    primary_genre: ai-agents
+    secondary_genres: []
+    tag_ids: [automation, local-first]
+    brand:
+      accent_color: '#225e42'
+      surface_tone: dark
+    locales:
+      en:
+        tagline: Review the next move in your dedicated browser.
+        highlights:
+          - id: choices
+            title: Inspect a decision before it runs
+            description: See which numbered control the model chose and compare its scores for the alternatives.
+            showcase_id: ranked-actions
+          - id: follow-the-task
+            title: Follow your PC task from the Web
+            description: Review a choice, execute it and revisit the observed page while the desktop workspace stays open.
+            showcase_id: web-reviewed-action
+          - id: trace
+            title: Read the action trail
+            description: Check the page change, model call count and elapsed time for each action. Save the trail before closing the task.
+            showcase_id: decision-trail
+      zh:
+        introduction_file: NIMI_APP.zh.md
+        tagline: 在独立浏览器中，先审阅下一步，再看操作结果。
+        highlights:
+          - id: choices
+            title: 先审阅，再执行
+            description: 查看模型选中的编号控件，以及其他候选项的评分。
+            showcase_id: ranked-actions
+          - id: follow-the-task
+            title: 在网页端跟进电脑上的任务
+            description: 审阅并执行选中的操作。只要桌面工作区仍开着，刷新网页也能继续查看结果。
+            showcase_id: web-reviewed-action
+          - id: trace
+            title: 查看每次操作留下的轨迹
+            description: 核对页面变化、模型调用次数和耗时，并在结束任务前导出记录。
+            showcase_id: decision-trail
+    media:
+      capsule_wide:
+        default: assets/storefront/capsule-wide.webp
+        alt: { en: Jev Ultrafast wordmark and its indexed browser window on a green background, zh: 深绿背景上的 Jev Ultrafast 字标和带编号控件的浏览器图标 }
+      hero_banner:
+        default: assets/storefront/hero-browser.webp
+        focal_point: { x: 0.50, y: 0.48 }
+        alt: { en: A green field beside the travel page opened by a reviewed browser action, zh: 深绿背景右侧展示审阅操作后打开的旅行页面 }
+      showcase:
+        - id: ranked-actions
+          kind: poster
+          target_carrier: desktop
+          is_fictional_sample: true
+          title: { en: Inspect the available actions, zh: 查看可选操作 }
+          caption: { en: A local travel demo presents numbered controls beside the model’s ranked choices., zh: 本地旅行演示在页面旁列出编号控件和模型对候选项的排序。 }
+          alt: { en: Desktop workspace with a travel page and an action probability list, zh: 桌面工作区并排显示旅行示例页和动作概率列表 }
+          default: assets/storefront/ranked-actions.webp
+        - id: web-reviewed-action
+          kind: poster
+          target_carrier: hosted-web
+          is_fictional_sample: true
+          title: { en: Open the travel page from the reading room, zh: 从阅读室打开旅行页 }
+          caption: { en: The Web client executed the reviewed Find a stay link. The resulting travel page appears in the desktop browser observation., zh: 网页端执行已审阅的 Find a stay 链接。桌面浏览器随后返回旅行页面。 }
+          alt: { en: Jev Web showing the offline travel page reached from the reading room and its numbered controls, zh: Jev 网页端显示由阅读室跳转而来的离线旅行页及其编号控件 }
+          default: assets/storefront/web-reviewed-action.webp
+        - id: decision-trail
+          kind: poster
+          target_carrier: desktop
+          is_fictional_sample: false
+          title: { en: Read the evidence for a step, zh: 查看每一步的依据 }
+          caption: { en: The decision trail records the chosen link alongside timing and the model’s view of the task., zh: 决策轨迹记录所选链接、耗时和模型看到的任务状态。 }
+          alt: { en: Browser step history and the structured state used for the last decision, zh: 浏览器操作历史和上一次决策所用的页面状态 }
+          default: assets/storefront/decision-trail.webp
 local_development:
   mobile:
     command: pnpm run dev:android
