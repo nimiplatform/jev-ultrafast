@@ -17,6 +17,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          submodules: recursive
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
@@ -92,7 +93,7 @@ jobs:
         id: matrix
         shell: bash
         run: |
-          matrix=$(jq -c '{include: [.targets[] | {target: ., runner: (if . == "windows-x86_64" then "windows-latest" elif . == "macos-aarch64" then "macos-15" else error("unsupported target") end)}]}' .nimi-targets.json)
+          matrix=$(jq -c '{include: [.targets[] | select(. != "web") | {target: ., runner: (if . == "desktop-universal" then "ubuntu-latest" elif . == "windows-x86_64" then "windows-latest" elif . == "macos-aarch64" then "macos-15" else error("unsupported target") end)}]}' .nimi-targets.json)
           test "$(jq '.include | length' <<<"$matrix")" -gt 0
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
   build-target:
@@ -107,6 +108,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
@@ -178,6 +180,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
