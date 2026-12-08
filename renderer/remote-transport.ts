@@ -1,4 +1,4 @@
-import type { NimiAppScope } from '@nimiplatform/kit/auth/app';
+import type { NimiAppScope } from '@nimiplatform/app-shell';
 import type { JevTransport, WorkerState, TransportError } from './transport.js';
 import { INTEGRATION_ID, commandDescriptors } from './remote-contract.mjs';
 function until<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
@@ -105,6 +105,7 @@ export async function createRemoteTransport(
     return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   }
   return {
+    permittedOperations: targets[0]!.permittedOperations,
     async command(name, body = {}) {
       if (name === 'state' || name === 'stop') return unwrap(await call(name, {}));
       if (!commandDescriptors.some((item) => item.name === name))

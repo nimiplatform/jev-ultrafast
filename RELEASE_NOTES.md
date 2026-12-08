@@ -1,5 +1,15 @@
 # Release notes
 
+## 0.1.4
+
+- Synchronizes upstream [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) documentation through `cf3c406` and upgrades to published Nimi SDK `0.24.0-rc.10`, Kit/native `0.24.0-rc.16` and App Tools `0.16.0-rc.12` with Electron `45.4.1`.
+- Adds bilingual English/Chinese storefront presentation (`metadata.storefront`, `NIMI_APP.zh.md`, cover, and gallery screenshots from the live desktop UI) alongside the updated release workflow for `storefront-media.zip`.
+- Exposes the nine-operation `jev.browser.v1` PC browser workspace (`integration.provide`) so admitted Web and Android clients (`integration.consume`) can inspect, step, run, stop and export tasks while the PC App retains the dedicated Chrome, model requests and mutation guards. Web use requires PC App `0.1.4` or later (`0.1.3` only declares `runtime.consume`).
+- Shows Nimi connection and PC workspace provider readiness independently of idle browser state, retains the original start URL across navigation and reconnection, and waits up to five seconds for read-only post-action page observation without repeating browser input.
+- Adds hosted Web bundle configuration (`public_slug: jev-ultrafast`, `build:web:release`, and managed `nimi-web-release.yml`).
+
+Model decision quality remains a separate, deferred issue. A model's DONE response is not proof of task completion, and the existing browser-surface limitations remain.
+
 ## 0.1.3
 
 - Uses published Nimi SDK/Kit 0.21.0 and App Tools 0.13.1 with Electron 44 on Windows.

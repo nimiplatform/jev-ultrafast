@@ -1,6 +1,6 @@
 // App-owned inspector. Each mounted view captures its own transport and DOM;
 // reconnect creates a new view and only reads the existing PC worker state.
-export function mountInspector(root, transport, { saveTrace } = {}) {
+export function mountInspector(root, transport, { saveTrace, readDraft, onModelConfig } = {}) {
 const document = root.ownerDocument || root;
 const $ = (id) => root.querySelector('#' + id);
 let disposed = false;
@@ -76,6 +76,14 @@ function controls() {
   $("stop").hidden = !locked;
   $("stop").disabled = stopping;
   $("download").disabled = !state?.history?.length;
+  if (transport.permittedOperations) {
+    const operations = {start: $("scenario").value === "custom" ? "start" : "preset", choose: "predict", execute: "act", auto: "auto", stop: "stop"};
+    for (const [control, operation] of Object.entries(operations)) {
+      const permitted = transport.permittedOperations.includes(operation);
+      if (!permitted) $(control).disabled = true;
+      $(control).title = permitted ? "" : "This action needs permission in Nimi Home → Integrations.";
+    }
+  }
 }
 async function perform(name, fn, label) {
   if (busy || state?.busy) return;
@@ -102,6 +110,13 @@ async function perform(name, fn, label) {
   // A stop or a canceled request is not a failure: pending results were discarded and nothing executed.
   if (failure && !["stopped", "canceled"].includes(failure.code)) {
     showError(failure.message || String(failure));
+    if (onModelConfig && /ai.config|model.unavailable|model.not.ready/i.test(failure.code + " " + failure.message)) {
+      const settings = document.createElement("button");
+      settings.type = "button";
+      settings.textContent = "AI models";
+      settings.addEventListener("click", onModelConfig);
+      $("error").append(" ", settings);
+    }
     $("status").textContent = "Paused · needs attention";
   }
 }
@@ -333,7 +348,13 @@ if (!transport) {
     (initial) => {
       if (disposed) return;
       state = initial;
-      if (state.goal) {
+      const draft = readDraft?.();
+      if (draft) {
+        $("scenario").value = draft.scenario;
+        $("goal").value = draft.goal;
+        $("start-url").value = draft.url;
+        if (draft.scenario === "custom") customUrl = draft.url;
+      } else if (state.goal) {
         $("scenario").value = state.scenario || "custom";
         $("goal").value = state.goal;
         customUrl = state.start_url || "";

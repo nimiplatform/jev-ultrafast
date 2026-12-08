@@ -16,6 +16,7 @@ export type RendererBridge = {
   readonly listen: (eventName: string, handler: (event: { payload: unknown }) => void) => Promise<() => void>;
 };
 export type JevTransport = {
+  readonly permittedOperations?: readonly string[];
   readonly command: (name: string, body?: Record<string, unknown>) => Promise<WorkerState>;
   readonly onState: (listener: (state: WorkerState) => void) => () => void;
   readonly workspaceStatus?: () => Promise<WorkspaceStatus>;

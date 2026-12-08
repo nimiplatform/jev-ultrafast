@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig, loadEnv, mergeConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwind from '@tailwindcss/vite';
-import { nimiWebViteConfig } from '@nimiplatform/app-tools/web';
+import { nimiAppVitePlugin } from '@nimiplatform/app-tools/vite';
+
 const root = import.meta.dirname;
+const webOutDir = path.join(root, 'dist-web');
+
 export const inspectorContent: Plugin = {
   name: 'jev-inspector-content',
   resolveId(id) {
@@ -19,32 +21,29 @@ export const inspectorContent: Plugin = {
     return `export default ${JSON.stringify('<main>' + main[1] + '</main>')};`;
   },
 };
-export default defineConfig(({ command, mode }) =>
-  mergeConfig(
-    {
-      root: path.join(root, 'renderer'),
-      base: './',
-      cacheDir: path.join(root, '.nimi/local/vite-web'),
-      publicDir: false,
-      plugins: [
-        react(),
-        tailwind(),
-        {
-          name: 'jev-web-page',
-          transformIndexHtml: {
-            order: 'pre',
-            handler: () =>
-              `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jev Ultrafast</title></head><body><div id="web-root"></div><script type="module" src="./main.web.tsx"></script></body></html>`,
-          },
-        },
-        inspectorContent,
-      ],
-      build: { outDir: path.join(root, 'dist-web'), emptyOutDir: true },
-    },
-    nimiWebViteConfig({
+
+export default defineConfig(({ mode }) => ({
+  root: path.join(root, 'renderer'),
+  base: './',
+  cacheDir: path.join(root, 'node_modules/.vite/jev-web'),
+  publicDir: false,
+  plugins: [
+    nimiAppVitePlugin({
       root,
+      credentialMode: 'same-origin-cookie',
       env: { ...loadEnv(mode, root, ''), ...process.env },
-      serve: command === 'serve',
+      release: mode === 'web-release',
     }),
-  ),
-);
+    react(),
+    {
+      name: 'jev-web-page',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: () =>
+          `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jev Ultrafast</title></head><body><div id="web-root"></div><script type="module" src="./main.web.tsx"></script></body></html>`,
+      },
+    },
+    inspectorContent,
+  ],
+  build: { outDir: webOutDir, emptyOutDir: true },
+}));
