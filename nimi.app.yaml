@@ -35,7 +35,7 @@ storage_policy:
   kind: nimi-mediated-default
 build:
   output_dir: dist-web
-  build_command: pnpm run build:web:release
+  build_command: pnpm run build:web
   test_command: pnpm run test:app
   targets:
     windows-x86_64:
@@ -43,7 +43,7 @@ build:
       payload_path: dist-electron-package/jev-ultrafast-shell-win32-x64
       runtime_entry: payload/jev-ultrafast-shell.exe
     web:
-      build_command: pnpm run build:web:release
+      build_command: pnpm run build:web
       payload_path: dist-web
       runtime_entry: payload/index.html
 metadata:
