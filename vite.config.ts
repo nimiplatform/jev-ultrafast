@@ -2,9 +2,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { parseAppManifestV2, projectShellBootstrapFromManifest } from '@nimiplatform/app-tools/vite';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const inspectorPage = path.join(projectRoot, 'jev_ultrafast', 'static', 'index.html');
+const manifest = parseAppManifestV2(readFileSync(path.join(projectRoot, 'nimi.app.yaml'), 'utf8'));
 
 // Each edit must match the upstream inspector page exactly once, or the renderer fails to build.
 const PAGE_EDITS: ReadonlyArray<readonly [pattern: RegExp, replacement: string, label: string]> = [
@@ -12,6 +14,7 @@ const PAGE_EDITS: ReadonlyArray<readonly [pattern: RegExp, replacement: string, 
   [/^[ \t]*<link rel="stylesheet" href="https:\/\/rsms\.me\/inter\/inter\.css" \/>\r?\n/gmu, '', 'the rsms.me Inter stylesheet'],
   // style.css is bundled through the renderer entry instead.
   [/^[ \t]*<link rel="stylesheet" href="\.\/style\.css" \/>\r?\n/gmu, '', 'the style.css link'],
+  [/<\/header>/gu, '<div class="jev-account-controls"><nimi-model-pill slot-id="decide"></nimi-model-pill><nimi-model-pill slot-id="main"></nimi-model-pill><nimi-status-pill variant="pill" align="end"></nimi-status-pill></div></header>', 'the inspector header'],
   // The entry installs window.jevTransport, then runs the unchanged app.js.
   [/<script type="module" src="\.\/app\.js"><\/script>/gu, '<script type="module" src="./main.ts"></script>', 'the app.js script'],
 ];
@@ -34,7 +37,13 @@ function inspectorPagePlugin(): Plugin {
     name: 'jev-inspector-page',
     transformIndexHtml: {
       order: 'pre',
-      handler: () => inspectorHtml(readFileSync(inspectorPage, 'utf8')),
+      handler: () => ({
+        html: inspectorHtml(readFileSync(inspectorPage, 'utf8')),
+        tags: [{
+          tag: 'script', attrs: { type: 'application/json', id: 'nimi-shell-bootstrap' }, injectTo: 'head',
+          children: JSON.stringify(projectShellBootstrapFromManifest(manifest, { carrier: 'native' })).replace(/</g, '\\u003c'),
+        }],
+      }),
     },
     configureServer(server) {
       server.watcher.add(inspectorPage);
