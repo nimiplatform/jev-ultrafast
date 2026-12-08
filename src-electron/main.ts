@@ -36,8 +36,10 @@ const { WORKSPACE_STATUS_COMMAND, WORKSPACE_PREPARE_COMMAND, WORKSPACE_STATUS_EV
 
 const APP_ID = 'io.github.nimiplatform.jev-ultrafast';
 const APP_NAME = 'Jev Ultrafast';
-const NATIVE_BUNDLE_IDENTIFIER = 'ai.nimi.apps.io.github.nimiplatform.jev-ultrafast';
 const IS_PRODUCTION_BUNDLE = __NIMI_ELECTRON_PRODUCTION__;
+const NATIVE_BUNDLE_IDENTIFIER = IS_PRODUCTION_BUNDLE
+  ? `ai.nimi.apps.${APP_ID}`
+  : `ai.nimi.dev.apps.${APP_ID}`;
 // Every path resolves from the built Host entry (dist-electron/main.js inside the App or app.asar):
 // bundling changes the source directory base.
 const currentDir = path.dirname(fileURLToPath(import.meta.url));

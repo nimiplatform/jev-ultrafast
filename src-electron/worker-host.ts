@@ -52,7 +52,7 @@ export type WorkerLaunch = {
 /** bridge.services.ai.scenario.execute from the Kit Electron App bridge (the SDK AI client). */
 export type ScenarioExecute = (
   spec: NimiLocalAppScenarioExecuteSpec,
-  options: { signal: AbortSignal; timeoutMs: number },
+  options: { signal: AbortSignal; timeoutMs: number; selection?: { readonly slotId: string } },
 ) => Promise<NimiLocalAppScenarioExecuteResult>;
 export type WorkerHostOptions = {
   readonly launch: WorkerLaunch;
@@ -777,7 +777,11 @@ export class WorkerHost {
     const controller = new AbortController();
     worker.ai.set(id, controller);
     void Promise.resolve()
-      .then(() => this.#options.execute(prepared.spec, { signal: controller.signal, timeoutMs: prepared.timeoutMs }))
+      .then(() => this.#options.execute(prepared.spec, {
+        signal: controller.signal,
+        timeoutMs: prepared.timeoutMs,
+        selection: { slotId: prepared.spec.type === 'text-decide' ? 'decide' : 'main' },
+      }))
       .then((result) => workerResult(prepared.kind, result))
       .then(
         (result) => ({ ok: true as const, result }),
