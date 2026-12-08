@@ -11,32 +11,17 @@ import './mobile.css';
 
 declare const __NIMI_APP_MOBILE_CONFIG__: Omit<NimiRemoteAppConfig, 'fetch'>;
 
-if (typeof document !== 'undefined' && !document.getElementById('nimi-shell-bootstrap')) {
+if (
+  typeof document !== 'undefined'
+  && !document.getElementById('nimi-shell-bootstrap')
+  && typeof __NIMI_APP_SHELL_BOOTSTRAP__ !== 'undefined'
+) {
   const script = document.createElement('script');
   script.type = 'application/json';
   script.id = 'nimi-shell-bootstrap';
   script.textContent = JSON.stringify({
+    ...__NIMI_APP_SHELL_BOOTSTRAP__,
     appId: __NIMI_APP_MOBILE_CONFIG__.appId,
-    displayName: 'Jev Ultrafast',
-    surfaceTone: 'light',
-    accessMode: 'auth-required',
-    carrier: 'mobile',
-    aiSlots: [
-      {
-        slotId: 'decide',
-        capabilityContract: 'text.decide',
-        label: 'Action Decision Model',
-        description: 'Ranks numbered page controls and chooses the next browser action.',
-        required: true,
-      },
-      {
-        slotId: 'main',
-        capabilityContract: 'text.generate',
-        label: 'Field Writer Model',
-        description: 'Writes text for form fields when the agent types into a page.',
-        required: true,
-      },
-    ],
   });
   document.head.appendChild(script);
 }
