@@ -1,6 +1,6 @@
 # Platform upgrade
 
-Nimi Apps use a **single mainline dependency contract** declared in `@nimiplatform/app-tools` `nimiScaffoldVersions` (`@nimiplatform/sdk`, `@nimiplatform/app-shell`, plus `@nimiplatform/kit` for `native` hosts or optional Kit UI/loopback OpenAI bridge) and exact `@nimiplatform/nimi-coding`. Historical multi-RC compatibility matrices and `retainMatchingHostFiles` are retired.
+New Apps start with the verified dependency defaults in `nimiScaffoldVersions`. Existing Apps select their own registry ranges for `@nimiplatform/sdk`, `@nimiplatform/app-shell`, `@nimiplatform/kit` (required for native hosts), and `@nimiplatform/nimi-coding`. App Tools requires a usable project-local `nimi-coding` at version 0.7.1 or later and the App Shell browser bundle.
 
 ## Migrating to `nimi.app.yaml` v2 and `@nimiplatform/app-shell`
 
@@ -14,18 +14,20 @@ Nimi Apps use a **single mainline dependency contract** declared in `@nimiplatfo
 2. **Remove retired legacy `.nimi` files**:
    - Delete `.nimi/app-scaffold/intent.json`, `.nimi/scaffold.lock.json`, `.nimi/config/app-identity.yaml`, `.nimi/config/build-profile.yaml`, `.nimi/admission/submission.yaml`, and `.nimi/contracts/scaffold-boundary.yaml`. `nimi-app check`/`sync`/`init` fail closed if any of these remain.
 3. **Migrate UI & session wiring to `@nimiplatform/app-shell`**:
-   - Mount `<nimi-shell>`, `<nimi-status-pill>`, and `<nimi-model-pill slot-id="<id>">` (never `slot=`).
+   - Mount `<nimi-shell>` (its built-in floating dock and Control Hub expose status and all `ai_slots` without adding a Nimi header row; inline `<nimi-status-pill>` and `<nimi-model-pill slot-id="<id>">` — never `slot=` — are optional).
    - Replace retired Kit/SDK imports (`@nimiplatform/kit/auth/app*`, `@nimiplatform/kit/core/app-session`, `AppModelConfigSurface`, `ModelConfigPanel`, `AIConfigRecordControls`, `NimiAppClient`, `createNimiRuntimePlatformClient`, `createNimiVercelProvider`, `@nimiplatform/sdk/ai-runner`, `nimi-ui-module--lab`) with `waitForNimiShell()` from `@nimiplatform/app-shell`.
    - Use `@nimiplatform/app-shell/runtime` ONLY in `native` Electron renderers (never in `web`/`managed-web`) and `@nimiplatform/app-shell/mobile` ONLY in `mobile` Android Capacitor apps.
    - Switch `vite.config.ts` to `nimiAppVitePlugin()` from `@nimiplatform/app-tools/vite`.
 4. **Enforce `NIMI_APP.md` canonical English rule**:
    - Ensure root `NIMI_APP.md` is English (`en`), peer translations use `NIMI_APP.<lang>.md` (`lang !== 'en'`), and delete any `NIMI_APP.en.md`.
 
-## Routine mainline upgrades
+## Routine upgrades
 
-1. Install the target `@nimiplatform/app-tools` and exact `@nimiplatform/nimi-coding` alongside the matching mainline `@nimiplatform/sdk`, `@nimiplatform/app-shell` (and `@nimiplatform/kit` when used).
+1. Choose the dependency ranges you want to upgrade and run `pnpm install`. Keep an exact `packageManager` version on the supported pnpm major (currently 10). If you need to change majors, update it explicitly.
 2. Preview changes with `pnpm exec nimi-app sync --dry-run --json` (review `dependencyChanges` and `toolchainUpdates` for Vite/Electron security floors).
 3. Apply with `pnpm exec nimi-app sync`, run `pnpm install` so `pnpm-lock.yaml` AND installed `node_modules` match exactly, then run `pnpm exec nimi-app check`, `pnpm audit`, App tests/build, and real journeys.
+
+If an existing release workflow has no App Tools ownership header, review it before upgrading. Replace a confirmed older official template with the updated managed template and preserve any App-owned workflow separately.
 
 ## Local tarball iteration vs public release
 

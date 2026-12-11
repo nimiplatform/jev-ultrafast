@@ -1,3 +1,4 @@
+# Managed by @nimiplatform/app-tools. Do not edit manually.
 name: nimi-app-release
 on:
   pull_request:
@@ -18,9 +19,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: recursive
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: '>=24.24.0 <25.0.0'
+          check-latest: true
           package-manager-cache: false
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
@@ -109,9 +111,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: '>=24.24.0 <25.0.0'
+          check-latest: true
           package-manager-cache: false
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
@@ -181,9 +184,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: '>=24.24.0 <25.0.0'
+          check-latest: true
           package-manager-cache: false
       - run: corepack enable
       - run: pnpm install --frozen-lockfile

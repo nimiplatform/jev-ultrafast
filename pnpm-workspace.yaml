@@ -4,9 +4,3 @@ onlyBuiltDependencies:
   - electron
   - esbuild
   - protobufjs
-overrides:
-  '@nimiplatform/app-tools': 'file:../../.local/nimi-packages/dev-5bda8a571/nimiplatform-app-tools-0.16.0-rc.37.tgz'
-  '@nimiplatform/app-shell': 'file:../../.local/nimi-packages/dev-5bda8a571/nimiplatform-app-shell-0.24.0-rc.32.tgz'
-  '@nimiplatform/kit': 'file:../../.local/nimi-packages/dev-5bda8a571/nimiplatform-kit-0.24.0-rc.32.tgz'
-  '@nimiplatform/kit-protected-local-win32-x64': 'file:../../.local/nimi-packages/dev-5bda8a571/nimiplatform-kit-protected-local-win32-x64-0.24.0-rc.32.tgz'
-  '@nimiplatform/sdk': 'file:../../.local/nimi-packages/dev-5bda8a571/nimiplatform-sdk-0.24.0-rc.20.tgz'

@@ -78,7 +78,7 @@ metadata:
             description: Check the page change, model call count and elapsed time for each action. Save the trail before closing the task.
             showcase_id: decision-trail
       zh:
-        introduction_file: NIMI_APP.zh.md
+
         tagline: 在独立浏览器中，先审阅下一步，再看操作结果。
         highlights:
           - id: choices
