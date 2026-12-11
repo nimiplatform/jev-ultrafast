@@ -1,4 +1,4 @@
-The Windows Electron development build of Jev Ultrafast 0.1.4 uses App Tools 0.16.0-rc.36, SDK 0.24.0-rc.19, Kit and its Windows native package 0.24.0-rc.31, and Nimi Coding 0.7.1. The pnpm workspace overrides resolve the four platform packages from the shared local PC development tarballs. Run `pnpm install --frozen-lockfile` with those archives available. Home displays the introduction in `NIMI_APP.md`.
+Use Node 24.24.0 or later in the 24.x series and pnpm 10.34.9. Run `pnpm install --frozen-lockfile` to install the published Nimi packages and Electron. Home displays the introduction in `NIMI_APP.md`.
 
 ## Web iteration — 2026-11-14
 
