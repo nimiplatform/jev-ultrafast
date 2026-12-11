@@ -5,8 +5,8 @@
 ## 试做一个任务
 
 1. 在电脑上安装 Google Chrome，保持 Nimi Home 运行，打开 Jev Ultrafast 桌面应用。使用网页端时，请以同一 Nimi 账号登录，并在 Home 的「集成」中授予这个网页端需要的桌面工作区操作权限。
-2. 打开网页端的 **AI models**，或在 Home 中打开本应用的「AI 模型」。可以手动选择决策和文本模型，也可以一键应用电脑已选的本机模型。决策模型负责给操作和控件排序，文本模型在需要填写字段时生成内容。
-3. 试试 **Reading room · fixture** 离线阅读室。输入目标后点击 **Start**，再点 **Choose next**。先看目标控件和评分，确认后点 **Execute choice**。通过页面标题、内容和操作轨迹核对结果。
+2. 点击窗口边缘的 **Nimi** 按钮，选择用于判断下一步操作的决策模型和用于填写内容的文本模型。
+3. 试试 **Reading room · practice** 内置阅读室。输入目标后点击 **Start**，再点 **Choose next**。先看目标控件和评分，确认后点 **Execute choice**。通过页面标题、内容和操作轨迹核对结果。
 
 选择 **Start URL · your goal** 可输入 HTTP 或 HTTPS 页面。有相应工作区权限时，**Run automatically** 可连续执行，**Stop** 会丢弃尚未执行的决策。已经提交到网站的操作可能产生持续影响。
 

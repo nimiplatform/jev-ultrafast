@@ -9,13 +9,13 @@
   </head>
   <body>
     <header>
-      <span class="brand">browser<span>use</span> <i>×</i> Nimi</span>
+      <span class="brand">browser<span>use</span></span>
       <div class="local"><span class="dot"></span> Jev Ultrafast</div>
     </header>
     <main>
       <section id="workspace-status-panel" class="workspace-connection" hidden>
         <div>
-          <strong id="workspace-status" role="status">Checking Nimi connection…</strong>
+          <strong id="workspace-status" role="status">Connecting to your PC…</strong>
           <p id="workspace-provider">Checking PC workspace availability…</p>
           <details id="workspace-failure" hidden>
             <summary>Last connection issue</summary>
@@ -26,23 +26,21 @@
       </section>
       <section class="intro">
         <div>
-          <p class="eyebrow">A BROWSER THAT CHOOSES</p>
-          <h1>Every page is a set of possibilities.</h1>
+          <h1>What should the browser do?</h1>
           <p>
-            A decision model picks the next operation, then its element. A text model writes field values.
-            Actions run in a dedicated automation Chrome, never your own profile.
+            Start a task in a separate Chrome window. Review each proposed action before you run it,
+            or choose Run automatically to let the browser continue on its own.
           </p>
         </div>
-        <div class="model-tag">text.decide <span>+ text.generate</span></div>
       </section>
       <form id="task-form">
         <div class="task-label">
           <label for="goal">Give it a task</label
           ><select id="scenario" name="scenario" aria-label="Task source">
             <option value="custom">Start URL · your goal</option>
-            <option value="flights" selected>Google Flights · real web</option>
-            <option value="travel">Travel planner · fixture</option>
-            <option value="research">Reading room · fixture</option>
+            <option value="flights" selected>Google Flights</option>
+            <option value="travel">Travel planner · practice</option>
+            <option value="research">Reading room · practice</option>
           </select>
         </div>
         <div class="url-row">
@@ -67,7 +65,7 @@
       <div class="toolbar">
         <div class="status">
           <span class="dot" id="status-dot"></span
-          ><span id="status" role="status">Connecting to the worker…</span>
+          ><span id="status" role="status">Starting the browser…</span>
         </div>
         <div class="controls"><label class="overlay-control"><input name="pace" id="pace" type="checkbox"> Slow motion</label>
           <label class="overlay-control"
@@ -90,10 +88,9 @@
           <div class="viewport" id="viewport">
             <div class="empty" id="empty">
               <p class="empty-symbol">[ ↗ ]</p>
-              <h2>Watch the decision happen.</h2>
+              <h2>No page open yet</h2>
               <p>
-                Start a task to see a real browser, its available<br />actions,
-                and the model's choice.
+                Enter a goal and choose Start to see the page and available actions.
               </p>
             </div>
             <img
@@ -105,7 +102,7 @@
           </div>
           <div class="browser-footer">
             <span id="page-title">Isolated automation tab</span
-            ><span>DOM snapshot → typed actions → CDP</span>
+            ><span>Latest page view</span>
           </div>
         </div>
         <aside>
@@ -136,8 +133,7 @@
             <p class="muted">Available actions will appear here.</p>
           </div>
           <p class="aside-note">
-            One question picks the operation; a second picks its element only when one is needed.<br />Text is
-            generated only for TYPE_TEXT.
+            Choose next proposes an action. Execute choice applies it to the page.
           </p>
         </aside>
       </section>
@@ -156,7 +152,7 @@
 Start a task to inspect its structured state.</pre>
       </details>
       <footer>
-        <span>Jev Ultrafast (Browser Use, MIT) · Nimi adaptation · Experimental</span
+        <span>Jev Ultrafast · Browser Use (MIT)</span
         ><span id="helper">Text helper loading</span>
       </footer>
     </main>

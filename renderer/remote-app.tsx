@@ -62,7 +62,7 @@ function Workspace({
         dispose = mountInspector(root, transport, {
           saveTrace,
           readDraft: () => draft.current,
-          onModelConfig: () => shellRef.current?.openModelDrawer('decide'),
+          onModelConfig: () => shellRef.current?.openModelDrawer(),
         });
         setReady(true);
       })
@@ -79,11 +79,6 @@ function Workspace({
       <header className="jev-account">
         <img src={iconUrl} alt="" width="32" height="32" />
         <strong>Jev Ultrafast</strong>
-        <div className="jev-account-controls">
-          <nimi-model-pill slot-id="decide" />
-          <nimi-model-pill slot-id="main" />
-          <nimi-status-pill variant="pill" align="end" />
-        </div>
       </header>
       {!scope && (
         <p className="jev-notice" role="status">

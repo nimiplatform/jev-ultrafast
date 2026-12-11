@@ -17,13 +17,6 @@
   color: inherit;
   white-space: nowrap;
 }
-.jev-account-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  flex-wrap: wrap;
-}
 .jev-notice {
   margin: 0;
   padding: 12px 24px;
@@ -95,9 +88,6 @@
   }
   .jev-inspector .intro h1 {
     font-size: 29px;
-  }
-  .jev-inspector .model-tag {
-    font-size: 12px;
   }
   .jev-inspector .trace-row {
     overflow-wrap: anywhere;

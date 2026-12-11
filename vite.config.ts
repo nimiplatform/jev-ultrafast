@@ -14,7 +14,6 @@ const PAGE_EDITS: ReadonlyArray<readonly [pattern: RegExp, replacement: string, 
   [/^[ \t]*<link rel="stylesheet" href="https:\/\/rsms\.me\/inter\/inter\.css" \/>\r?\n/gmu, '', 'the rsms.me Inter stylesheet'],
   // style.css is bundled through the renderer entry instead.
   [/^[ \t]*<link rel="stylesheet" href="\.\/style\.css" \/>\r?\n/gmu, '', 'the style.css link'],
-  [/<\/header>/gu, '<div class="jev-account-controls"><nimi-model-pill slot-id="decide"></nimi-model-pill><nimi-model-pill slot-id="main"></nimi-model-pill><nimi-status-pill variant="pill" align="end"></nimi-status-pill></div></header>', 'the inspector header'],
   // The entry installs window.jevTransport, then runs the unchanged app.js.
   [/<script type="module" src="\.\/app\.js"><\/script>/gu, '<script type="module" src="./main.ts"></script>', 'the app.js script'],
 ];

@@ -17,6 +17,7 @@ function fakeBridge(reply) {
   return {
     invocations,
     emit: (payload) => listeners.get(WORKER_STATE_EVENT)?.({ payload }),
+    emitWorkspace: (payload) => listeners.get('jev.workspace.status.changed')?.({ payload }),
     listening: () => listeners.has(WORKER_STATE_EVENT),
     invoke: async (command, payload) => {
       invocations.push({ command, payload });
@@ -115,10 +116,15 @@ test('the inspector separates readiness from worker state and never submits work
   assert.deepEqual(bridge.invocations.find(call => call.command === WORKER_COMMAND), { command: WORKER_COMMAND, payload: { name: 'state', body: {} } });
   assert.equal(elements.get('goal').value, 'Find flights.');
   assert.equal(elements.get('status').textContent, 'Browser idle · no task');
-  assert.equal(elements.get('workspace-status').textContent, 'Nimi connected');
+  assert.equal(elements.get('workspace-status-panel').hidden, true);
+  bridge.emitWorkspace({ session: 'ready', provider: 'unavailable', preparing: false, lastFailure: null });
+  assert.equal(elements.get('workspace-status-panel').hidden, false);
+  assert.equal(elements.get('workspace-retry').disabled, false);
+  assert.equal(elements.get('start').disabled, false, 'remote availability does not block local work');
   elements.get('workspace-retry').dispatch('click');
   await settle();
   assert.equal(bridge.invocations.at(-1).command, 'jev.workspace.prepare');
+  assert.equal(elements.get('workspace-status-panel').hidden, true);
   assert.equal(bridge.invocations.filter(call => call.command === WORKER_COMMAND).length, 1, 'connection Retry does not send a worker command');
 
   bridge.emit({ ...idle, status: 'stopped' });

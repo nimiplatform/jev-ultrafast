@@ -58,7 +58,7 @@ function applyScenario() {
     return;
   }
   $("start-url").value = preset?.url || "";
-  $("start-url").placeholder = preset?.fixture ? "Local fixture page served by the worker" : "";
+  $("start-url").placeholder = preset?.fixture ? "Built-in practice page" : "";
   if (preset) $("goal").value = preset.goal;
 }
 function controls() {
@@ -312,18 +312,18 @@ on($("download"), "click", () => {
   URL.revokeObjectURL(url);
 });
 if (!transport) {
-  $("status").textContent = "Cannot reach the local worker";
+  $("status").textContent = "Could not connect to the browser";
 } else {
   if (typeof transport.workspaceStatus === 'function') {
-    $("workspace-status-panel").hidden = false;
     const renderWorkspaceStatus = (value) => {
       if (disposed) return;
       workspaceStatus = value;
-      $("workspace-status").textContent = value.session === 'ready' ? 'Nimi connected'
+      $("workspace-status-panel").hidden = value.session === 'ready' && value.provider === 'ready';
+      $("workspace-status").textContent = value.session === 'ready' ? 'Browser ready'
         : value.session === 'preparing' ? 'Connecting to Nimi…' : 'Nimi connection unavailable';
-      $("workspace-provider").textContent = value.provider === 'ready' ? 'PC workspace available to permitted Web and Android clients.'
-        : value.provider === 'preparing' ? 'Registering the PC workspace…' : 'PC workspace unavailable. Retry the connection here.';
-      $("workspace-retry").disabled = value.preparing || (value.session === 'ready' && value.provider === 'ready');
+      $("workspace-provider").textContent = value.provider === 'ready' ? 'You can use this browser from an authorized device.'
+        : value.provider === 'preparing' ? 'Preparing remote access…' : 'Remote access is unavailable. Retry to connect another device.';
+      $("workspace-retry").disabled = value.preparing;
       $("workspace-retry").textContent = value.preparing ? 'Connecting…' : 'Retry connection';
       $("workspace-failure").hidden = !value.lastFailure;
       $("workspace-failure-reason").textContent = value.lastFailure
@@ -365,7 +365,7 @@ if (!transport) {
       render();
     },
     () => {
-      $("status").textContent = "Cannot reach the local worker";
+      $("status").textContent = "Could not connect to the browser";
     },
   );
 }

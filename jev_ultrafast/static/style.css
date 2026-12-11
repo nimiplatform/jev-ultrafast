@@ -37,11 +37,6 @@ a {
 .brand span {
   color: var(--orange);
 }
-.brand i {
-  font-style: normal;
-  color: #aba9a4;
-  margin: 0 18px;
-}
 .local {
   font-size: 13px;
   color: #6d6d66;
@@ -115,19 +110,6 @@ p {
 .intro p:last-child {
   margin: 12px 0 0;
   color: #77776e;
-}
-.model-tag {
-  white-space: nowrap;
-  font:
-    12px ui-monospace,
-    monospace;
-  border: 1px solid var(--line);
-  padding: 9px 12px;
-  border-radius: 6px;
-  background: white;
-}
-.model-tag span {
-  color: #898980;
 }
 form {
   padding: 18px 20px;
@@ -589,9 +571,6 @@ footer {
   .workspace {
     grid-template-columns: minmax(0, 1fr) 290px;
   }
-  .model-tag {
-    display: none;
-  }
   .intro {
     margin-bottom: 24px;
   }
@@ -614,9 +593,6 @@ footer {
   }
   .brand {
     font-size: 18px;
-  }
-  .brand i {
-    margin: 0 10px;
   }
   main {
     padding-top: 26px;
