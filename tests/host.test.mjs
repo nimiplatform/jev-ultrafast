@@ -195,6 +195,7 @@ test('commands and events round-trip non-ASCII text; AI runs through the SDK exe
     assert.equal(ticked.ok, true, JSON.stringify(ticked));
     assert.equal(calls.length, 2);
     assert.equal(calls[0].spec.questions[0].candidates[0].description.text, '输入文字');
+    assert.deepEqual(calls.map(call => call.options.selection), [{ slotId: 'decide' }, { slotId: 'main' }]);
     assert.equal(calls[0].options.timeoutMs, 60000);
     assert.equal(calls[0].options.signal instanceof AbortSignal, true);
     assert.deepEqual(calls[1].spec.messages[0], { role: 'system', text: 'Return {"text": value}.' });

@@ -2,7 +2,6 @@ import { registerPlugin } from '@capacitor/core';
 import {
   createMobileNimiAppSession,
   ensureNimiShellMounted,
-  registerNimiShellElements,
   type NimiRemoteAppConfig,
 } from '@nimiplatform/app-shell/mobile';
 import { mountRemoteJev } from './remote-app.js';
@@ -19,14 +18,10 @@ if (
   const script = document.createElement('script');
   script.type = 'application/json';
   script.id = 'nimi-shell-bootstrap';
-  script.textContent = JSON.stringify({
-    ...__NIMI_APP_SHELL_BOOTSTRAP__,
-    appId: __NIMI_APP_MOBILE_CONFIG__.appId,
-  });
+  script.textContent = JSON.stringify(__NIMI_APP_SHELL_BOOTSTRAP__);
   document.head.appendChild(script);
 }
 
-registerNimiShellElements();
 const shell = ensureNimiShellMounted(document);
 const session = createMobileNimiAppSession(__NIMI_APP_MOBILE_CONFIG__);
 shell?.attachSession(session, { autoStart: true });

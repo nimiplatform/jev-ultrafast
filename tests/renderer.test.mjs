@@ -18,6 +18,12 @@ class Element {
       checked: false, placeholder: "", className: "", src: "", dataset: {}, classList: { toggle() {} } });
     this.listeners = new Map();
   }
+  append(...items) {
+    this.children = items;
+  }
+  setAttribute(key, value) {
+    this[key] = value;
+  }
   addEventListener(type, listener) {
     if (!this.listeners.has(type)) this.listeners.set(type, []);
     this.listeners.get(type).push(listener);
@@ -43,7 +49,7 @@ async function boot(transport, options) {
       return elements.get(id);
     },
     querySelectorAll: () => [],
-    createElement: () => new Element("download-link"),
+    createElement: tag => new Element(tag),
   };
   elements.dispose = mountInspector(document, transport, options);
   await settle();
@@ -54,6 +60,35 @@ test("app.js uses only the injected transport, never an HTTP API or token", () =
   assert.doesNotMatch(source, /fetch\(|\/api\/|X-Demo-Token|demo-token/);
   assert.match(source, /export function mountInspector/);
 });
+
+for (const [reason, slot] of [["decide_model_required", "decide"], ["generate_text_model_required", "main"]]) {
+  test(`the inspector offers ${slot} and never replays a failed command`, async () => {
+    const shell = new EventTarget();
+    const transport = createFakeTransport();
+    let attempts = 0;
+    const view = await boot({
+      ...transport,
+      async command(name, body) {
+        if (name !== "preset") return transport.command(name, body);
+        attempts++;
+        throw Object.assign(new Error("Configuration required"), { code: reason });
+      },
+    }, { shell });
+    view.get("task-form").dispatch("submit");
+    await settle();
+    const notice = view.get("error");
+    const pill = notice.children.at(-1);
+    assert.equal(pill.id, "nimi-model-pill");
+    assert.equal(pill["slot-id"], slot);
+    const change = slotId => shell.dispatchEvent(new CustomEvent("nimi:slot-change", { detail: { slotId } }));
+    change(slot === "main" ? "decide" : "main");
+    assert.equal(notice.hidden, false);
+    change(slot);
+    assert.equal(notice.hidden, true);
+    assert.equal(attempts, 1);
+    view.dispose();
+  });
+}
 
 test("the initial state supplies the presets; flights uses a future date", async () => {
   const transport = createFakeTransport();

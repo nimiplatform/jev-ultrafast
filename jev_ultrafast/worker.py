@@ -21,12 +21,13 @@ predict/tick/auto observes the page again first. An event carries the state at e
 end, after each auto step, and after a stop.
 
 Command error codes: invalid_command, busy, stopped, canceled, stale_page, ai_error, ai_timeout,
+decide_model_required, generate_text_model_required,
 ai_request_rejected, decision_contract, browser_unavailable, browser_error, rejected, internal_error.
 ai_result error codes are handled generically and all fail closed: OPERATION_ABORTED is a cancel (the
 result is discarded, nothing executes, the run shows as stopped); OPERATION_TIMEOUT a timeout;
 AI_INPUT_INVALID and SDK_LOCAL_APP_INPUT_INVALID a rejected request; AI_INPUT_LIMIT_EXCEEDED blocks the run
-with that reason (the command itself succeeds); any other code (AI_OUTPUT_INVALID, AI_ROUTE_UNSUPPORTED,
-AI_LOCAL_CONFIGURATION_NOT_CONFIGURED, AI_PROVIDER_*, ...) is an ai_error carrying the code.
+with that reason (the command itself succeeds). Model configuration failures identify the operation
+that needs a model. Other failures carry their original reason in ai_error.
 """
 
 import json
@@ -286,6 +287,12 @@ class _Pending:
         self.error = None
 
 
+class ModelRequired(AIRequestFailed):
+    def __init__(self, operation, code, message):
+        super().__init__(code, message)
+        self.operation = operation
+
+
 class HostAI:
     """The ``ai`` port backed by the Host: one ai_request per model call, answered by id.
 
@@ -325,7 +332,12 @@ class HostAI:
             if not answered:
                 raise AITimeout(f"No {kind} result within {timeout_ms} ms; no action executed.")
             if pending.error is not None:
-                raise ai_failure(pending.error["code"], pending.error["message"])
+                code = pending.error["code"]
+                if code.startswith(("AI_CONFIG_", "AI_LOCAL_CONFIGURATION_")) or code in (
+                    "AI_MODEL_NOT_FOUND", "AI_MODEL_NOT_READY", "AI_MODEL_UNAVAILABLE",
+                ):
+                    raise ModelRequired(kind, code, pending.error["message"])
+                raise ai_failure(code, pending.error["message"])
             return pending.result
         finally:
             token.unwatch(pending.event)
@@ -521,6 +533,8 @@ class Session:
 
 def describe(error):
     """(code, message) for a failed command. Never a traceback; internal failures are logged to stderr."""
+    if isinstance(error, ModelRequired):
+        return f"{error.operation}_model_required", str(error)[:MAX_ERROR_MESSAGE_CHARS]
     for kind, code in (
         (Stopped, "stopped"),
         (AICanceled, "canceled"),

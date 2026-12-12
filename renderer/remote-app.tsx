@@ -62,7 +62,7 @@ function Workspace({
         dispose = mountInspector(root, transport, {
           saveTrace,
           readDraft: () => draft.current,
-          onModelConfig: () => shellRef.current?.openModelDrawer(),
+          shell: shellRef.current,
         });
         setReady(true);
       })

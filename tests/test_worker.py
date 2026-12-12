@@ -419,7 +419,8 @@ def test_outgoing_text_is_always_strict_utf8():
         ("SDK_LOCAL_APP_INPUT_INVALID", "ai_request_rejected"),
         ("AI_OUTPUT_INVALID", "ai_error"),
         ("AI_ROUTE_UNSUPPORTED", "ai_error"),
-        ("AI_LOCAL_CONFIGURATION_NOT_CONFIGURED", "ai_error"),
+        ("AI_LOCAL_CONFIGURATION_NOT_CONFIGURED", "decide_model_required"),
+        ("AI_CONFIG_NOT_FOUND", "decide_model_required"),
         ("AI_PROVIDER_UNAVAILABLE", "ai_error"),
         ("A_CODE_NOBODY_HAS_SEEN", "ai_error"),
     ],
@@ -450,6 +451,18 @@ def test_input_limit_is_a_blocked_step_with_its_reason(host):
     assert state["status"] == "blocked"
     assert "cannot take this whole page (AI_INPUT_LIMIT_EXCEEDED)" in state["blocked_reason"]
     assert state["decision"] is None and host.browsers[0].acts == []
+
+
+def test_model_required_during_text_generation_reports_the_operation_and_types_nothing(host):
+    host.start()
+    predict = host.command("predict")
+    host.answer(host.ai_request(), "TYPE_TEXT")
+    act = host.command("act", {"fingerprint": host.response(predict)["state"]["page"]["fingerprint"]})
+    request = host.ai_request()
+    error = {"code": "AI_MODEL_NOT_READY", "message": "Choose a model"}
+    host.send({"type": "ai_result", "id": request["id"], "ok": False, "error": error})
+    assert host.response(act)["error"]["code"] == "generate_text_model_required"
+    assert host.browsers[0].acts == []
 
 
 def test_input_limit_during_text_generation_types_nothing(host):

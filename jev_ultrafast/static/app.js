@@ -1,6 +1,6 @@
 // App-owned inspector. Each mounted view captures its own transport and DOM;
 // reconnect creates a new view and only reads the existing PC worker state.
-export function mountInspector(root, transport, { saveTrace, readDraft, onModelConfig } = {}) {
+export function mountInspector(root, transport, { saveTrace, readDraft, shell } = {}) {
 const document = root.ownerDocument || root;
 const $ = (id) => root.querySelector('#' + id);
 let disposed = false;
@@ -45,7 +45,17 @@ function isWebAddress(value) {
     return false;
   }
 }
+let failedModelSlot;
+if (shell) {
+  on(shell, "nimi:slot-change", ({ detail }) => {
+    if (detail.slotId !== failedModelSlot) return;
+    failedModelSlot = undefined;
+    $("error").hidden = true;
+    $("status").textContent = "Model changed. Review the page before continuing.";
+  });
+}
 function showError(message) {
+  failedModelSlot = undefined;
   $("error").textContent = message;
   $("error").hidden = false;
 }
@@ -88,6 +98,7 @@ function controls() {
 async function perform(name, fn, label) {
   if (busy || state?.busy) return;
   busy = name;
+  failedModelSlot = undefined;
   stopping = false;
   $("error").hidden = true;
   controls();
@@ -110,12 +121,12 @@ async function perform(name, fn, label) {
   // A stop or a canceled request is not a failure: pending results were discarded and nothing executed.
   if (failure && !["stopped", "canceled"].includes(failure.code)) {
     showError(failure.message || String(failure));
-    if (onModelConfig && /ai.config|model.unavailable|model.not.ready/i.test(failure.code + " " + failure.message)) {
-      const settings = document.createElement("button");
-      settings.type = "button";
-      settings.textContent = "AI models";
-      settings.addEventListener("click", onModelConfig);
-      $("error").append(" ", settings);
+    if (failure.code === "decide_model_required") failedModelSlot = "decide";
+    if (failure.code === "generate_text_model_required") failedModelSlot = "main";
+    if (shell && failedModelSlot) {
+      const model = document.createElement("nimi-model-pill");
+      model.setAttribute("slot-id", failedModelSlot);
+      $("error").append(" ", model);
     }
     $("status").textContent = "Paused · needs attention";
   }

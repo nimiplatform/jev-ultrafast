@@ -4,6 +4,6 @@ import { mountInspector } from '../jev_ultrafast/static/app.js';
 import './web.css';
 const shell = ensureNimiShellMounted(document);
 const dispose = mountInspector(document.body, createJevTransport({ invoke: invokeBridge, listen: listenShell }), {
-  onModelConfig: () => shell?.openModelDrawer(),
+  shell,
 });
 if (import.meta.hot) import.meta.hot.dispose(dispose);
