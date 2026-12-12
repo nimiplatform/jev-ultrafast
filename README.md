@@ -1,99 +1,13 @@
-Use Node 24.24.0 or later in the 24.x series and pnpm 10.34.9. Run `pnpm install --frozen-lockfile` to install the published Nimi packages and Electron. Home displays the introduction in `NIMI_APP.md`.
-
-## Web iteration — 2026-11-14
-
-The Web console uses official Nimi login and the public scoped Integration client. `jev.browser.v1` exposes nine bounded operations from the running PC App. The original Python worker still owns its dedicated Chrome, observations, indexed decisions, mutation guards, model requests, action trail and stopping conditions. No Host credential, private renderer bridge, model endpoint or personal Chrome profile is copied to the Web client. A reconnect mounts a fresh view and reads existing worker state; it never reissues a browser mutation. The original start URL is now retained independently of the browser’s current page.
-
-Start the existing PC registration with `pnpm dev -- --list-registrations`, then its current `--resume` selector. Both existing registrations belong to this project directory and remain preserved; this iteration reused the newer September 24 06:11 registration. Start the declared Web carrier with `pnpm dev:web -- --realm local`, setting `NIMI_WEB_TLS_KEY` and `NIMI_WEB_TLS_CERT` to the existing trusted local certificate. Build it with `NIMI_DEV_REALM=local pnpm build:web`. The source is `io.github.nimiplatform.jev-ultrafast.web.dev`, revision 1, `https://127.0.0.1:4484/`; the prior local Registry is backed up at `D:/nimi-realm/.nimi/local/registry/remote-clients.before-jev-ultrafast-20261114.json`.
-
-Observed before the computer-use interruption: formal Halliday login/return, first Home source confirmation, a real ungranted-workspace refusal, and nine explicitly selected workspace permissions passed. Web Start opened real `https://example.com/` in the worker’s dedicated Chrome and returned the actual screenshot and indexed Learn more link. The first Laya decision exceeded its 59,999 ms caller deadline, with no browser action executed; existing Runtime logs show 45.308 seconds of initial CUDA model loading. An explicit retry returned CLICK in 250 ms, with one actual decision call and one eligible target, so no target probability was invented. Execute choice caused the dedicated Chrome window title to become **Example Domains**. Independent URL/body verification was interrupted by the Windows Computer Use URL-confidence guard, so full goal completion was not claimed.
-
-The 390-pixel console showed no page-level horizontal overflow. The progress toolbar is now sticky, mobile Targets/Slow motion controls remain reachable, and the introductory hero gives way to the active workspace. An observed command error remains visible across subsequent state polling. The updated view lifecycle removes old event listeners without stopping or replaying the PC task. Response chunks and command result IDs are tied to the Runtime-derived consumer. Completed command snapshots retain at most 64 MiB; records expire after at most 30 minutes, or earlier under that bound. Missing outcomes remain unknown and are never automatically submitted again.
-
-Ruff, **114 Python tests and 35 Node tests**, type checking, Host/Web builds and App Tools check passed. These isolated tests are not real browser/AI evidence. Existing candidate archives and registrations were preserved; no commit or push was made under this repository’s explicit instruction.
-
-### Completed real Web slices after recovery
-
-After Codex/Chrome were restarted, the original source/local environment was restored. Nimi remained `42d686cbf` / Home 0.2.5-rc.11; Realm was `0967e503`, still using `nimi_local_test_official_20261030`. The user handled an unrelated root environment-contract issue; no credentials or production configuration were changed for this App. Existing Halliday login, both development registrations and the source/workspace grants remained available. The newly issued resume selector picked the same newer registration, with no replacement registration.
-
-A real cross-site click exposed the old 200 ms post-input observation window: the browser reached IANA but the App reported `Document is navigating` and retained the old screenshot. The App now waits at most five seconds for its **read-only** observation; it never repeats the input. Regressions cover both eventual observation and an honest bounded failure. The original unconfirmed action was exported before restart. Retesting the same goal produced one CLICK, a `Page changed` result and the actual `https://www.iana.org/help/example-domains` URL/title/body verified independently through the worker-owned Chrome’s exact CDP endpoint.
-
-Manual disconnect kept the dedicated browser and one-action trail alive. Reconnect restored the original `https://example.com/` start URL separately from the current IANA URL, without another action. Automatic continuation selected DONE. A separate automatic run was stopped after a choice but before its first browser mutation (zero actions); explicit continuation then performed one CLICK and DONE, with three decision calls recorded across the stop/continue sequence. Both traces downloaded through the real Web Export control. A normal Home stop closed only the dedicated worker Chrome, and the Web console reported provider unavailability. Same-registration restart and Check PC workspace returned a clean idle view with zero actions and no stale screenshot. The retry view now remounts its DOM; screenshot copy says “latest observation” rather than “live”. The temporary 390×844 viewport was restored.
-
-The more complex Wikipedia search goal was **not completed by the configured local Laya model**: it repeatedly selected the Advanced search control. The trace remains preserved. A separate type-only goal was verified using five decision calls through the already configured TypeSafe `jev-1.14.0` test connection and the existing local Gemma text helper. The first Gemma request exceeded its 60-second caller deadline with the real fields still empty; an explicit retry after model loading generated and entered `Ada Lovelace`. Independent CDP read the exact value in the public Wikipedia search field, and matching suggestions were visible. The model then selected DONE without submitting or navigating. The original local Laya decision selection was restored and saved; Gemma was unchanged. No new paid resource was created.
-
-Actual exports and focused screenshots are under `.nimi/local/ui-audit/2026-11-14-web/`, including `navigation-before-fix.json`, `navigation-after-fix.json`, `automatic-after-stop.json`, `wikipedia-model-choice.json`, `typing-verified.json`, `iana-after-fix.png` and `wikipedia-input.png`. They do not establish general browser-agent task success. Android, another physical device/network, a real SELECT task, maximum-size transfers, full Wikipedia search under the local model and exhaustive accessibility remain **NOT-VERIFIED**. The configured model’s task quality remains a separate limit from this verified Web control/data path.
-
-Earlier SDK 0.22.2 / Kit 0.22.1 upgrade verification: public-registry and frozen-lockfile installation, App Tools checks and the applicable type/Host build checks passed. Desktop-supervised macOS development opened the research workspace without running a browser task. That historical check is separate from the current Web iteration above.
-
-## Android development candidate — 2026-11-14
-
-The Android 12+ candidate embeds the original inspector and uses Kit's formal `createMobileNimiAppSession`, system-browser login and a separately admitted native source. It shares the same `jev.browser.v1` nine-operation PC workspace as Web. The PC Host, Python worker, dedicated Chrome, AI configuration and existing registrations are unchanged. Returning from the background creates a fresh view over the newly connected scope and reads the original task; it does not replay an action.
-
-The local package is `ai.nimi.apps.jevultrafast.dev`, client `io.github.nimiplatform.jev-ultrafast.android.dev`, callback `ai.nimi.apps.jevultrafast.dev:/oauth/callback`. Only the debug build declares this development scheme and loopback cleartext coordination. The embedded renderer has no remote server URL, and the native bridge requires a main-frame/origin-restricted WebView transport. This is not a distributed App Link or production release.
-
-**Export trace** stages the current JSON snapshot in 64 KiB chunks, then opens Android's system Save screen. The completed export is independent of the old Runtime scope while the picker is open; save/cancel results do not submit a PC command. Native staging is limited to 64 MiB (the remote state itself is limited to 8 MiB, with room for formatted JSON), uses integer byte offsets, and is released after completion/cancel. Native and Web retain the existing JSON trace fields and omit the screenshot. Touch controls and system-bar safe areas are included.
-
-Set `NIMI_DEV_REALM=local`, then run `pnpm sync:android`; this builds the embedded renderer and syncs the formal Kit/App/Browser plugins. With the configured JDK 21 and Android SDK, run `./gradlew.bat assembleDebug --offline --no-daemon --max-workers=2` from `android`. No emulator or ADB command is part of these engineering checks.
-
-Type checking, Web/mobile builds, App Tools check and **39 Node tests** passed, including UTF-8 export chunks, incomplete/canceled save failures and exporting a snapshot after its old inspector is retired. Existing Python checks remain applicable; Python was not modified. The signed debug APK passed `apksigner verify` and is preserved at `.nimi/local/android-candidates/0.1.4-20261114-r1/jev-ultrafast-0.1.4-debug.apk` (11,978,210 bytes; SHA-256 `5f38b96412a07d0ce4d5ee4c2351bee2260e7f4a7cf6eeb11598ef581fce7864`). Certificate SHA-256: `756e56a08527a94e830921233bc80f31121fd0fe57dccef1535e27e9eb0a6585`.
-
-### Kit rc.4 candidate — r2
-
-The separate r2 archive is `.nimi/local/android-candidates/0.1.4-20261114-r2/jev-ultrafast-0.1.4-debug.apk`: **11,995,985 bytes**, SHA-256 `f0f876be728dc1b7a5fbcb3bf646234e7ebd6e7379e65a4109ac9272eb38f8af`. `apksigner verify` passed with the same certificate above. The r1 APK, original registrations and all business data remain intact. This update consumes the shared Kit Android idle-HTTP repair; no App workflow, `jev.browser.v1` operation, AI model or runtime configuration changed.
-
-Frozen offline installation, App Tools check, typecheck, mobile/Web/Host builds, nine focused remote transport/provider/export regressions and offline Android assembly passed. This bounded upgrade did not start a product, operate UI/CDP/ADB, rerun AI, commit or push. Before installation, the original Native renderer port 1533 had no listener and no matching Jev Electron/Python/Chrome process was found. The later r2 attempt reached official login but was gated by provider unavailability before workspace or idle-reconnect verification. The r1 real execution below is not relabeled as r2 acceptance.
-
-The first r2 device attempt on 2026-11-15 used `install -r`, the original Android launcher and formal Halliday Continue/return. Login succeeded, but the PC workspace remained at its gate after one explicit Check. Home independently showed the sole `jev.browser.v1` target `iap_c36742f34d4f1ddc9b27ce2d52b675b5` as unavailable, with both existing Web and Android nine-operation grants intact. This is not attributed to missing permission, registration choice or the Kit HTTP change. The later Native readiness recovery and r3 verification are recorded below; no task or AI was started during this r2 attempt. The old Downloads `jev-browser-trace.json` remains **25,284 bytes** on the device; it was not injected into the restarted Host's live task or relabeled a restored Done state.
-
-### Actual Android slice — r1 / Kit rc.1
-
-The archived APK above was installed into the original Android 16/API36 emulator without clearing its data. Formal system-browser Halliday login, exact native Scheme return, first Home source confirmation and the nine existing workspace permissions passed. The PC Host was the same older accepted registration, not a new App registration. Before starting a new test the phone read the existing completed Wikipedia task, its one-action trail and the real Ada Lovelace field value. A missing resource grant initially showed the honest permission gate.
-
-A new real task opened `https://example.com/` and asked to reach the linked IANA explanation. With Slow motion enabled, the configured PC decision model made **three** decisions: CLICK, a DONE discarded after the page fingerprint changed, then DONE on the fresh observation. The trace records one stale tick, **one executed CLICK**, zero text-helper calls and 4,793 ms elapsed. The PC-owned Chrome process/profile was checked, and its exact CDP target independently returned `https://www.iana.org/help/example-domains`, title/heading Example Domains and the actual IANA page body. The model's DONE label was not used as independent verification.
-
-Formal Android Disconnect removed the old console while the same Runtime, Host and dedicated Chrome stayed running. Connect restored the same task, current IANA URL, original example.com start URL and one-action trail with no new business submission. Export trace then opened the actual Android system Save picker; `jev-browser-trace.json` was saved to Downloads and read back as valid 25,284-byte JSON. Its three decision records have distinct actual trace IDs; it would be inaccurate to infer only two calls from the one-action trail. Returning from Save restored the same console and displayed the saved-byte count.
-
-Device screenshots and the actual exported trace are under `.nimi/local/ui-audit/2026-11-14-android/` (`trace-navigation.json`, `01-retained-pc-task.png`, `02-owned-browser-result.png`). The 412px device layout kept the task source, URL, goal, Start, motion/target controls and decision buttons visible and reachable; long field values remain scrollable inside their inputs. This is a same-PC emulator with adb reverse for local login/API, not another physical device or network. No model configuration or paid resource was added, and all earlier candidate archives and both PC registrations remain.
-
-**NOT-VERIFIED:** Android in-flight stop/background recovery, a fresh TYPE_TEXT or SELECT task, system Save cancellation, maximum-size transfers, different-account/physical-device/network journeys and exhaustive accessibility. Existing Web type/stop/lifecycle evidence retains its actual scope; it is not relabeled Android execution. No commit or push was made under this repository's instruction.
-
-### Native readiness and Android r3 — 2026-11-15
-
-The Native inspector now shows **Nimi connection** and **PC workspace availability** independently of **Browser idle · no task**. The worker's state read deliberately does not prepare a Nimi session, so idle alone was never provider-ready evidence. Two fixed App commands read connection state and explicitly prepare the public Kit Host session. **Retry connection** can restart a failed provider registration, but has no worker-command input and never starts, continues or replays a browser task. A failed registration is not retried within the same initial preparation. Old provider callbacks cannot publish readiness after invalidation, and the last public failure reason remains visible after a later recovery.
-
-Static session/provider transitions are recorded in the existing development log directory at `.nimi/local/jev-host-session.log` (packaged Hosts use Electron's App log directory). These records contain time, process, fixed stage and public reason/retryability only; they exclude request bodies, page content, credentials and raw error messages. Normal session invalidation continues to retire the provider and cancel old worker preparations/work. The integration remains `jev.browser.v1` with the same nine operations and no permission expansion.
-
-The same newer original registration was resumed once at 2026-11-14 19:48:53 UTC. Host 149048 reported `session-preparing → session-invalidated → prepare-failed`, with `runtime-unauthenticated`, before provider registration. A real UI check also found that the new no-input command needed to accept Kit's normal empty object; that App validation was corrected and regression-tested. The authorized development watcher then rebuilt Host generation 2 (146972), which reported session ready and provider ready at 19:51:30 UTC. Its real Native UI read **Nimi connected**, **PC workspace available**, and **0 actions**. This later success does not establish the cause or repair of the first protected-session refusal. No browser task or model call was used to activate the session. A real failure-to-Retry recovery after the corrected empty-input boundary remains **NOT-VERIFIED**; isolated recovery/retirement regressions cover the implementation without claiming product success.
-
-All **43 Node tests**, typecheck, App Tools check, Host/renderer/Web/mobile builds, Cap sync and offline Android assembly passed. Python was unchanged; its prior passing checks remain applicable. Shared inspector changes are included in `.nimi/local/android-candidates/0.1.4-20261115-r3/jev-ultrafast-0.1.4-debug.apk`: **11,995,985 bytes**, SHA-256 `DDC280BD570EF889A9D31EB018D4CC979BC34CBB00F6A73628685ABBDCAE27DA`, with the same verified debug signing certificate. r1 and r2 remain preserved. The completed r3 device connection/readback result is recorded below.
-
-Read-only follow-up did not identify the first refusal's cause. The actual native binding came from the normal source profile at `nimi/kit/shell/protected-local-node/npm/win32-x64/nimi_shell_protected_local.node`, not the physical `.node` inside the frozen tarball. The public `runtime-unauthenticated` / retryable-false classification can cover stale generations, unbound/retired native gates and multiple Runtime or gRPC rejections. The observed invalidation followed by the catch about 108 ms later does not distinguish these paths, and an empty source Accept audit does not cover every path. Later readiness success is not proof of a root-cause fix; no additional restart or diagnosis is implied.
-
-### Current Web and Android r3 connection recheck — 2026-11-15
-
-Home confirmed the same `iap_c36742f34d4f1ddc9b27ce2d52b675b5` target available and both original nine-operation grants intact. A fresh real Chrome visit to `https://127.0.0.1:4484/` completed official sign-in/Halliday Continue and directly read the current PC **idle / 0 actions** state without a workspace Check or new approval. After natural idle, formal Disconnect and the first Connect my Runtime restored the same state. No task or model was run; the Native Host and Runtime remained running.
-
-The r3 APK was then installed over the existing Android package and opened from the system launcher. Official Halliday Continue/return reused the existing source and grants and directly showed **Browser idle · no task**, **0 options** and **Decision trail 0 actions**, with the empty observation placeholder. After at least **88 seconds of natural idle**, one formal Disconnect and the first explicit Connect my Runtime succeeded and restored the same idle state. Host 146972 and Runtime 127948 remained alive. No Start, Choose, Execute, automatic run, model call or new trace export was performed. The original Downloads trace was separately confirmed still **25,284 bytes**; live task state does not survive a Host restart, and the file was never used to simulate that recovery.
-
-The real r3 screenshots are `.nimi/local/ui-audit/2026-11-15-r3/01-current-idle.png` and `02-first-idle-reconnect.png`. This verifies the current connection/readiness path; r1's real IANA task and system trace Save retain their original scope and were not repeated for the network check. Actual failure-to-Retry recovery for the corrected Native boundary, different accounts/physical devices/networks and the previously listed unrun task types remain **NOT-VERIFIED**. No commit or push was made under this repository's explicit instruction.
-
-[App introduction and usage](NIMI_APP.md)
-
-<img src="docs/banner.svg" alt="Jev Ultrafast · Browser Use" width="100%" />
-
 # Jev Ultrafast for Nimi
 
-**A browser agent with a dynamic, indexed action space**, adapted to run as a Nimi desktop and Web App: an
-Electron Host plus this App-owned Python worker and its `jev.browser.v1` PC workspace. Upstream:
-[browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT), synchronized through commit `86e0096bf0`.
+Jev Ultrafast indexes the controls on a page and proposes a browser action. The desktop app owns the Python worker and a dedicated Chrome profile. You can inspect the same task on the PC, in the browser or on Android.
+
+Adapted from [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT), synchronized through commit `86e0096bf0`.
 
 > [!NOTE]
 > Upstream [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) notes that Jev Ultrafast is now built in as ultrafast mode in [Browser Use](https://github.com/browser-use/browser-use) (`pip install browser-use`, `Agent(task, mode='ultrafast')`) and as the hosted `bu-ultrafast` model in [Browser Use Cloud](https://browser-use.com/ultrafast), while keeping the original Browser Use × TypeSafe repository online. This fork adapts the indexed-element browser agent to Nimi's `text.decide` / `text.generate` runtime, dedicated local Chrome, and `jev.browser.v1` PC workspace.
 
-Give it one goal. A decision model picks an operation, then its element. A text model writes text only
-when the operation is `TYPE_TEXT`. Nimi decides which model answers, for example TypeSafe Jev in the cloud
-or a local checkpoint; the App neither knows nor branches on it.
+Give the browser a goal and review each proposed operation and target. The text model supplies the input for `TYPE_TEXT`. Choose both models with the Nimi button at the window edge. [Try a task](NIMI_APP.md).
 
 ## The action space
 
@@ -247,23 +161,16 @@ node --check jev_ultrafast/snapshot.js
 uv build
 ```
 
-Tests are offline: no model, no network and no Chrome (a few start Python subprocesses, including the
-worker itself to check its stream encoding). `static/dev-transport.mjs` is a fake `window.jevTransport` for renderer tests; it is not in the
-wheel. The Node tests also cover the real transport under `app.js` and the Host's worker protocol against a
-scripted fake worker (`tests/fixtures/fake-worker.mjs`).
+The offline tests use a scripted worker and decision responses. Use a dedicated browser for page interaction checks.
 
-### Nimi desktop App
+### Desktop, Web and Android
 
-Requires Node 24 with pnpm 10, the project `.venv` above, Google Chrome, and a Nimi Desktop that supervises
-App-owned renderer commands. SDK 0.21.0, Kit/native 0.21.0, App Tools 0.13.1 and Nimi Coding 0.6.5 now resolve
-from the public registries. The lockfile pins the selected packages, and Electron 44 provides the Host.
-No Nimi source checkout or local package archives are required. App release CI and real browser-agent
-acceptance are separate checks; a dependency install does not establish either result.
+Use Node.js 24.24.0 or later in the 24.x series, pnpm 10.34.9, Google Chrome and Nimi Home with Developer Mode enabled. The desktop app owns the worker. To connect from Web or Android, leave the desktop workspace open, grant the required permissions in Home and run `pnpm dev:web` or `pnpm dev:mobile --realm local` in a second terminal.
 
 ```bash
-pnpm install                     # also installs the Electron binary (install-electron --no)
+pnpm install --frozen-lockfile
 pnpm setup:worker                # pinned Python 3.12.13, locked worker/test/build environment
-pnpm dev                         # Nimi Desktop supervises the Host; renderer: dev:renderer on http://127.0.0.1:1533
+pnpm dev                         # Nimi Home supervises the Host; renderer: dev:renderer on http://127.0.0.1:1533
 pnpm test                        # nimi-app test: ruff, pytest, Node tests, syntax checks
 pnpm typecheck
 pnpm build:electron              # dist-electron/main.js + preload.cjs
@@ -278,116 +185,14 @@ dependency). Work files stay under `.nimi/local/`.
 Two scripts use a real, dedicated Chrome and no model:
 
 - `uv run python scripts/check_guards.py` runs the freshness, occlusion and execution guards on real controls.
-- `uv run python scripts/worker_smoke.py` is a **connection smoke**: it drives the real worker over its
+- `uv run python scripts/worker_smoke.py` is a connection test: it drives the real worker over its
   protocol, answers every decision with a fixed `WAIT` (not a model result), and checks launch, attach,
   observation, stop, cleanup and that your own Chrome is untouched (Windows).
 
 The upstream live examples, measurement and recording scripts and the HTTP inspector server needed model
 keys inside Python and are not part of this adaptation; they remain in the upstream history.
 
-## Evidence and limits
-
-### Windows delivery (2026-10-15)
-
-The earlier uncommitted dependency/session work is preserved in `007bb31`.
-Current 0.1.3 uses the published package combination above and
-retains the existing decision loop. Tests and production builds explicitly
-prepare the project-local Python environment with pinned uv; PyInstaller and
-its hooks are in the frozen uv lock rather than installed through an assumed
-venv pip. The product itself never installs its worker dependencies on launch.
-No model prompt, decision threshold, site-specific rule or DONE verification
-was changed. Old 0.1.2 local-import data and packages remain separate.
-
-[0.1.3](https://github.com/nimiplatform/jev-ultrafast/releases/tag/v0.1.3) is now
-published through the protected tag workflow after a successful full branch
-build. Registry preparation verified the exact license, digest and build
-provenance; [PR 110](https://github.com/nimiplatform/nimi-app-registry/pull/110)
-passed candidate/finalization checks and merged after explicit human approval
-for Windows x86_64 / stable with the recorded limits.
-
-The current combination passes 112 Python tests, 27 Node tests, syntax/type
-checks, frozen installation, production build and production pack. The frozen
-worker check starts its own real Chrome, verifies Unicode text transport and
-Stop/cleanup, and preserves user Chrome; its model answers are scripted, so it
-is packaging/protocol evidence only.
-
-On the locally installed Nimi 0.2.5-rc.2 fixed service, a separate supervised
-development registration completed a real custom task: start at example.com,
-open its information link, and stop at the IANA Example Domains page. Two
-actual Nimi decision calls selected CLICK (207 ms) and DONE (235 ms); each was
-executed through the product controls. The actual destination URL and page
-were independently observed. The App correctly retained `verification.passed`
-as null for a custom goal; the model's DONE was not promoted to an automatic
-verification. Product export saved the 29,115-byte trace at
-`.nimi/local/acceptance-0.1.3/example-domain-trace.json`. Normal App close removed
-the dedicated Chrome processes. These call timings are not a speed/reliability
-claim. No text-helper call occurred, so live text generation with this package
-combination remains NOT-VERIFIED; the previously deferred decision-quality
-issues are unchanged. Nimi 0.2.5-rc.2 is a local candidate, not a public Nimi release.
-
-Home subsequently downloaded and installed the actual 0.1.3 Catalog release.
-The installed Host and frozen worker completed the same real browser task: CLICK
-(213 ms), then DONE (191 ms), with the IANA URL and Example Domains page
-independently observed. Navigation interrupted the immediate post-click
-observation; an explicit Choose next recovered without replaying the click,
-and history honestly retained Result not observed for that immediate result.
-The native Save dialog exported the 29,097-byte
-`.nimi/local/acceptance-0.1.3/catalog-example-domain-trace.json`; it contains
-two real decisions, no text-helper call, and `verification.passed: null`.
-Normal App exit removed its dedicated browser. Catalog download/install,
-launch, bounded decision use, export and cleanup pass. Live text-helper use,
-future-version update, uninstall and macOS remain NOT-VERIFIED. This bounded
-result does not resolve the separately recorded model-quality issues.
-
-The publisher declaration is general-audience and includes unmoderated web
-content. The agent can type model-generated text and click a submit control on
-a task website without a separate confirmation for each action, so its text
-exposure is declared publishable with automatic publication control. This adds
-no permission or new sending behavior. Website accounts may be needed for some
-tasks; the App still uses only its dedicated temporary Chrome profile, never
-the user's existing browser or its saved credentials.
-
-### Deferred decision-quality issue (2026-10-11)
-
-The current local Laya model selected DONE before typing `Nimi` into Wikipedia's search field. The page did not satisfy the goal. This remains a model/App decision-quality issue to investigate separately; the user explicitly deferred it while VoiceStudio cloud speech and OpenWhispr test migration are repaired. No prompt tuning, model replacement, site-specific rules or completion bypass is included in that repair scope.
-
-On 2026-10-12 the user reaffirmed that this decision-quality issue remains deferred while MiMo Runtime tool-text support is repaired; no model-quality code was changed.
-
-### Verification history
-
-- **Technical-session recovery:** explicit new worker commands prepare the Kit session before dispatch; Stop, shutdown and invalidation abort pending preparation. No failed command is replayed. The 18 Host protocol tests and typecheck/build/check passed. After a real Runtime restart, a new explicit Choose next obtained another real decision in the same supervised Host.
-- **Published packages (2026-10-11, Windows development):** SDK 0.21.0, Kit/native 0.18.1 and App Tools 0.11.4 resumed the existing Desktop-supervised registration. A real local decision selected CLICK on example.com's only link, then DONE after reaching `https://www.iana.org/help/example-domains`; the actual destination page was visually verified. Navigation interrupted the first post-click observation, so an explicit subsequent Choose next observed the destination without replaying the click. The history now labels that unobserved immediate result honestly instead of claiming no change. The five renderer checks and syntax check passed; prior package-upgrade tests/type checks/Host build remain applicable. A second real goal, typing `Nimi` into Wikipedia's search field without submitting, did not succeed: the model selected DONE before any action, so the text helper was not exercised. This is a recorded model decision failure, not a passing task. New-package text-generation execution, installed operation and broader sites remain **NOT-VERIFIED**.
-- **Nimi runs with a local decision model (2026-09-24, Windows 11, RTX 5090)**: Decisions = Laya browser
-  steps (v10s), Text generation = Gemma 4 E2B, both on this device, in the Desktop-supervised development App
-  and the locally imported installed App. Each step asks one or two `text.decide` questions (about 0.6-1.2 s
-  each once the model is resident; the first call after a Runtime restart waited 44 s for the model to load).
-  Typed text comes from `text.generate`, including Chinese text, and reads back unchanged from the page.
-  Stop discards a pending decision and nothing more runs. With this local model the tasks did not finish:
-  the Travel fixture ended in a DONE that failed the independent check, the Wikipedia search typed the query
-  and then kept clicking the search box, Google Flights picked unrelated controls, and Chinese goals were
-  weak. Runs with Jev (TypeSafe) through Nimi: NOT-VERIFIED, no account yet.
-- **Local, model-free checks**: 21 browser guard checks pass in a dedicated Chrome, and the connection smoke
-  passes on Windows 11 with Chrome.
-- **Packaged worker, a packaging/connection check with scripted AI answers (not a model result)**:
-  `pnpm test:packaged-worker` passes on Windows 11 with Chrome. Driven through the Host's worker module, the
-  packaged `jev-worker.exe` serves its fixture page, starts its own Chrome and daemon, returns a Chinese +
-  emoji goal unchanged, types a fixed Chinese text that is read back from the page, discards a stopped
-  decision, and leaves no automation Chrome, daemon or run directory after close. The same check passes
-  against the development `.venv` worker (`node scripts/check-packaged-worker.mjs --source`).
-- **Upstream history, not a Nimi metric**: the upstream TypeSafe-direct build recorded a 7.073 s Google
-  Flights run with one combined request per decision. See [performance.md](docs/performance.md).
-
-Page content is untrusted: text and links on a visited page can influence which control the agent chooses
-and what it types, including on another site it navigates to. Do not put passwords or personal details in a
-goal that you would not enter on an arbitrary website. Downloads go into the run's temporary automation
-profile and are removed with it; they never land in your own Downloads folder.
-
-A `DONE` choice still requires independent outcome verification. The unedited presets run an independent
-check on a fresh read of the final page; a custom or edited goal reports DONE as the model's claim only.
-The DOM reader handles common HTML and ARIA controls, not the full accessible-name specification. Shadow
-roots, frames, canvas, uploads, pop-up tabs, nested scrolling and arbitrary keyboard widgets remain outside
-this MVP. A page too large for one `text.decide` request (256 KiB of state, 8 KiB per candidate) blocks
-the run with that reason rather than being truncated.
+A completed automation run reports the model’s decision to stop. Check the resulting page and exported trace to verify whether the goal was actually met.
 
 ## Support
 
@@ -397,5 +202,3 @@ credentials and any page content you do not want to share.
 ---
 
 [Browser Use](https://github.com/browser-use/browser-use) · [Browser Harness](https://github.com/browser-use/browser-harness)
-
-**Local chrome teardown patch — 2026-10-26.** The explicit `pnpm-workspace.yaml` override selects the complete Kit 0.21.1 development archive at `.nimi/local/platform-icons/nimiplatform-kit-0.21.1-chrome.tgz`. It backports canonical fix `6b3ef1116` onto published Kit 0.21.0: window/WebContents destruction cleanup is idempotent and never reads a destroyed BrowserWindow getter. SDK 0.21, public chrome declarations and native carrier dependencies retain their existing versions. This archive is unpublished; clean development checkouts need the same complete archive, and production preflight still requires registry resolutions. App-specific business journeys and Windows interaction with this patch remain NOT-VERIFIED.
