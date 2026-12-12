@@ -122,7 +122,6 @@ async function perform(name, fn, label) {
 }
 function render() {
   if (disposed || !state) return;
-  $("helper").textContent = `Text helper · ${state.text_model}`;
   // A DONE goal gets a check mark only when the independent check passed; otherwise it stays the model's claim.
   const doneMark = state.status === "done" && state.verification?.passed === true ? "✓" : "?";
   $("plan").innerHTML = (state.plan || [])
@@ -169,7 +168,7 @@ function render() {
   if (page.screenshot) $("screenshot").src = `data:image/jpeg;base64,${page.screenshot}`;
   $("url").textContent = page.url;
   $("page-title").textContent = page.title;
-  $("action-count").textContent = `${state.elements.length} elements`;
+  $("action-count").textContent = `${state.elements.length} element${state.elements.length === 1 ? "" : "s"}`;
   const chosen = page.actions.find((a) => a.id === d?.choice);
   $("choice-title").textContent = d
     ? chosen?.label || d.choice
@@ -177,7 +176,7 @@ function render() {
   $("latency").textContent = d ? `${d.latency_ms} ms` : "—";
   $("confidence").textContent = d ? targetText(d, d.target_probability) : "—";
   $("completion").textContent = d ? d.operation : "—";
-  $("ranking-note").textContent = d ? `Ranked by ${state.decision_model} · ${callCount(d.calls)}` : "Unranked";
+  $("ranking-note").textContent = d ? `Ranked · ${callCount(d.calls)}` : "Unranked";
   const op = Object.entries(d?.operation_probabilities || {}).sort((a,b)=>b[1]-a[1]);
   $("operation-choices").innerHTML = op.map(([name,p]) =>
     `<span class="operation-choice ${name === d.operation ? 'best' : ''}">${escape(name)} <b>${percent(p)}</b></span>`).join('');
@@ -206,7 +205,8 @@ function render() {
         )
         .join("")
     : '<p class="muted">Each executed action leaves an observed result.</p>';
-  $("step-count").textContent = `${state.history.length} actions · ${(state.elapsed_ms / 1000).toFixed(2)} s`;
+  const count = state.history.length;
+  $("step-count").textContent = `${count} action${count === 1 ? "" : "s"} · ${(state.elapsed_ms / 1000).toFixed(2)} s elapsed`;
   $("model-state").textContent = JSON.stringify(
     d?.request || {
       goal: state.goal,

@@ -125,6 +125,7 @@ test("a single-candidate target shows no invented probability", async () => {
   el.get("execute").dispatch("click");
   await settle();
   assert.match(el.get("history").innerHTML, /only option/);
+  assert.match(el.get("step-count").textContent, /^1 action · [0-9.]+ s elapsed$/);
   assert.doesNotMatch(el.get("history").innerHTML + el.get("choices").innerHTML, /NaN/);
 });
 
