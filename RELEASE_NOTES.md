@@ -2,7 +2,8 @@
 
 ## 0.1.4
 
-- Synchronizes upstream [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) documentation through `cf3c406` and upgrades to published Nimi SDK `0.24.0-rc.10`, Kit/native `0.24.0-rc.16` and App Tools `0.16.0-rc.12` with Electron `45.4.1`.
+- Switch the decision or text-entry model in Nimi Center without replaying a browser action.
+- Updates the browser integration through upstream revision `86e0096bf0` and uses the published Nimi SDK, App Shell and Kit 0.26.0, App Tools 0.17.0 and Electron 45.7.0.
 - Adds bilingual English/Chinese storefront presentation (`metadata.storefront`, `NIMI_APP.zh.md`, cover, and gallery screenshots from the live desktop UI) alongside the updated release workflow for `storefront-media.zip`.
 - Exposes the nine-operation `jev.browser.v1` PC browser workspace (`integration.provide`) so admitted Web and Android clients (`integration.consume`) can inspect, step, run, stop and export tasks while the PC App retains the dedicated Chrome, model requests and mutation guards. Web use requires PC App `0.1.4` or later (`0.1.3` only declares `runtime.consume`).
 - Shows Nimi connection and PC workspace provider readiness independently of idle browser state, retains the original start URL across navigation and reconnection, and waits up to five seconds for read-only post-action page observation without repeating browser input.
