@@ -13,8 +13,8 @@ const named = (name, displayName, description, body = object({})) => ({
   effect: 'write',
   inputSchemaJson: JSON.stringify(object({ requestId: id, body })),
   outputSchemaJson: JSON.stringify({ type: 'object', additionalProperties: true }),
-  supportsCancel: false,
-  retryPolicy: 'none',
+  supportsCancel: /** @type {const} */ (false),
+  retryPolicy: /** @type {const} */ ('none'),
 });
 export const commandDescriptors = [
   named(
@@ -63,8 +63,8 @@ const read = (name, displayName, input, description, effect = 'read') => ({
   effect,
   inputSchemaJson: JSON.stringify(input),
   outputSchemaJson: JSON.stringify({ type: 'object', additionalProperties: true }),
-  supportsCancel: false,
-  retryPolicy: 'none',
+  supportsCancel: /** @type {const} */ (false),
+  retryPolicy: /** @type {const} */ ('none'),
 });
 export const descriptors = [
   ...commandDescriptors,

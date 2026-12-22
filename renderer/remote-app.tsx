@@ -1,7 +1,17 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { waitForNimiShell, type NimiAppScope, type NimiShellElement } from '@nimiplatform/app-shell';
+import {
+  waitForNimiShell,
+  type NimiAppScope,
+  type NimiShellElement,
+  type NimiShellEvents,
+} from '@nimiplatform/app-shell';
 import { createRemoteTransport } from './remote-transport.js';
+import {
+  createRemoteSessionController,
+  type RemoteDraft,
+  type RemoteViewState,
+} from './remote-session.js';
 import { mountInspector } from '../jev_ultrafast/static/app.js';
 import inspectorHtml from 'virtual:jev-inspector';
 import './web.css';
@@ -9,18 +19,21 @@ import './web.css';
 const iconUrl = new URL('../assets/app-icon.png', import.meta.url).href;
 const inspectorMarkup = { __html: inspectorHtml };
 type SaveTrace = (text: string) => Promise<void>;
-type Draft = { scenario: string; goal: string; url: string };
 
 function Workspace({
   scope,
+  retained,
   shellRef,
   saveTrace,
-  draft,
+  readDraft,
+  saveDraft,
 }: {
   scope: NimiAppScope | null;
+  retained: boolean;
   shellRef: RefObject<NimiShellElement | null>;
   saveTrace?: SaveTrace;
-  draft: RefObject<Draft | null>;
+  readDraft: () => RemoteDraft | null;
+  saveDraft: (draft: RemoteDraft) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -28,12 +41,13 @@ function Workspace({
   const [attempt, setAttempt] = useState(0);
 
   function rememberDraft() {
+    if (!scope && !retained) return;
     const root = host.current!;
-    draft.current = {
+    saveDraft({
       scenario: root.querySelector<HTMLSelectElement>('#scenario')!.value,
       goal: root.querySelector<HTMLTextAreaElement>('#goal')!.value,
       url: root.querySelector<HTMLInputElement>('#start-url')!.value,
-    };
+    });
   }
 
   useEffect(() => {
@@ -61,7 +75,7 @@ function Workspace({
         if (!current) return;
         dispose = mountInspector(root, transport, {
           saveTrace,
-          readDraft: () => draft.current,
+          readDraft,
           shell: shellRef.current,
         });
         setReady(true);
@@ -72,7 +86,7 @@ function Workspace({
       dispose?.();
       disableActions();
     };
-  }, [scope, attempt, saveTrace, draft, shellRef]);
+  }, [scope, attempt, saveTrace, readDraft, shellRef]);
 
   return (
     <>
@@ -80,7 +94,7 @@ function Workspace({
         <img src={iconUrl} alt="" width="32" height="32" />
         <strong>Jev Ultrafast</strong>
       </header>
-      {!scope && (
+      {retained && !scope && (
         <p className="jev-notice" role="status">
           PC connection paused. Your goal stays here while Jev reconnects.
         </p>
@@ -112,80 +126,52 @@ function Workspace({
   );
 }
 
-const REVOCATION_REASON_CODES = new Set([
-  'RUNTIME_CLIENT_SOURCE_PAUSED',
-  'RUNTIME_CLIENT_NOT_ADMITTED',
-  'SOURCE_NOT_ALLOWED',
-  'RUNTIME_CLIENT_CONTEXT_INVALID',
-  'PRIMARY_RUNTIME_BINDING_CHANGED',
-  'RUNTIME_CLIENT_SOURCE_CHANGED',
-]);
-
 function RemoteJevShell({ saveTrace }: { saveTrace?: SaveTrace }) {
-  const draft = useRef<Draft | null>(null);
+  const controllerRef = useRef<ReturnType<typeof createRemoteSessionController> | null>(null);
+  if (!controllerRef.current) {
+    controllerRef.current = createRemoteSessionController();
+  }
+  const sessionController = controllerRef.current;
   const shellRef = useRef<NimiShellElement | null>(null);
-  const [scope, setScope] = useState<NimiAppScope | null>(null);
-  const [viewKey, setViewKey] = useState('signed-out-0');
+  const [view, setView] = useState<RemoteViewState>(() => sessionController.getState());
 
   useEffect(() => {
     const controller = new AbortController();
     let cleanup: (() => void) | undefined;
-    let resetSeq = 0;
-    let activeViewKey: string | null = null;
 
     void waitForNimiShell({ signal: controller.signal })
       .then((shell) => {
         if (controller.signal.aborted) return;
         shellRef.current = shell;
-        const resetView = () => {
-          activeViewKey = null;
-          draft.current = null;
-          setScope(null);
-          setViewKey((prev) => (prev.startsWith('signed-out-') ? prev : `signed-out-${++resetSeq}`));
+        const apply = (next: RemoteViewState) => {
+          setView((prev) =>
+            prev.scope === next.scope
+            && prev.viewKey === next.viewKey
+            && prev.retained === next.retained
+            && prev.revoked === next.revoked
+              ? prev
+              : next,
+          );
         };
         const sync = () => {
-          const snap = shell.snapshot;
-          const isMobile = shell.bootstrap?.carrier === 'mobile';
-          const revoked = Boolean(snap?.pendingRevocation)
-            || REVOCATION_REASON_CODES.has(snap?.issue?.reasonCode ?? '')
-            || snap?.identity?.status !== 'signed-in'
-            || (isMobile && snap?.runtime?.status === 'unavailable');
-
-          if (revoked) {
-            resetView();
-            return;
-          }
-
-          const nextViewKey = isMobile
-            ? snap.identity.viewKey
-            : (snap.webView?.viewKey ?? null);
-
-          if (!nextViewKey) {
-            resetView();
-            return;
-          }
-
-          if (activeViewKey && activeViewKey !== nextViewKey) {
-            draft.current = null;
-          }
-          activeViewKey = nextViewKey;
-
-          const nextScope = snap.runtime.status === 'connected'
-            ? (shell.scope ?? snap.runtime.scope)
-            : (snap.webView?.scope ?? null);
-          setScope(nextScope);
-          setViewKey(nextViewKey);
+          apply(sessionController.syncSnapshot(shell.snapshot, shell.scope, shell.bootstrap?.carrier));
+        };
+        const onScopeChange = (event: NimiShellEvents['nimi:scope-change']) => {
+          apply(sessionController.onScopeChange(event.detail, shell.snapshot, shell.bootstrap?.carrier));
+        };
+        const onRevoked = () => {
+          apply(sessionController.onRevoked());
         };
         sync();
         shell.addEventListener('nimi:ready', sync);
-        shell.addEventListener('nimi:scope-change', sync);
+        shell.addEventListener('nimi:scope-change', onScopeChange);
         shell.addEventListener('nimi:state-change', sync);
-        shell.addEventListener('nimi:revoked', resetView);
+        shell.addEventListener('nimi:revoked', onRevoked);
         cleanup = () => {
           shell.removeEventListener('nimi:ready', sync);
-          shell.removeEventListener('nimi:scope-change', sync);
+          shell.removeEventListener('nimi:scope-change', onScopeChange);
           shell.removeEventListener('nimi:state-change', sync);
-          shell.removeEventListener('nimi:revoked', resetView);
+          shell.removeEventListener('nimi:revoked', onRevoked);
         };
       })
       .catch(() => undefined);
@@ -194,9 +180,19 @@ function RemoteJevShell({ saveTrace }: { saveTrace?: SaveTrace }) {
       controller.abort();
       cleanup?.();
     };
-  }, []);
+  }, [sessionController]);
 
-  return <Workspace key={viewKey} draft={draft} scope={scope} shellRef={shellRef} saveTrace={saveTrace} />;
+  return (
+    <Workspace
+      key={view.viewKey}
+      scope={view.scope}
+      retained={view.retained}
+      shellRef={shellRef}
+      saveTrace={saveTrace}
+      readDraft={sessionController.readDraft}
+      saveDraft={sessionController.saveDraft}
+    />
+  );
 }
 
 export function mountRemoteJev(saveTrace?: SaveTrace) {
