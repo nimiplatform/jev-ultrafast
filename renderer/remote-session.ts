@@ -25,27 +25,6 @@ export type RemoteViewState = {
   readonly revoked: boolean;
 };
 
-export const REVOCATION_REASON_CODES = new Set([
-  'RUNTIME_CLIENT_SOURCE_PAUSED',
-  'RUNTIME_CLIENT_NOT_ADMITTED',
-  'SOURCE_NOT_ALLOWED',
-  'RUNTIME_CLIENT_CONTEXT_INVALID',
-  'PRIMARY_RUNTIME_BINDING_CHANGED',
-  'RUNTIME_CLIENT_SOURCE_CHANGED',
-]);
-
-function isSnapshotRevoked(snapshot: NimiAppSessionSnapshot | null | undefined): boolean {
-  return Boolean(snapshot?.pendingRevocation)
-    || REVOCATION_REASON_CODES.has(snapshot?.issue?.reasonCode ?? '');
-}
-
-function isExplicitSignedOut(snapshot: NimiAppSessionSnapshot | null | undefined): boolean {
-  return snapshot?.identity?.status === 'signed-out'
-    && snapshot?.runtime?.status === 'disconnected'
-    && snapshot?.runtime?.reason === 'signed-out'
-    && !snapshot.pendingRevocation;
-}
-
 function snapshotAccountId(snapshot: NimiAppSessionSnapshot | null | undefined): string | null {
   return snapshot?.identity?.status === 'signed-in'
     ? (snapshot.identity.user?.accountId ?? null)
@@ -118,22 +97,14 @@ export function createRemoteSessionController() {
   ): RemoteViewState {
     const accountId = snapshotAccountId(snapshot);
 
-    if (detail.reason === 'signed-out') {
-      // Explicit sign-out clears revocation lock (unless server revocation is still pending)
-      // and discards all private working drafts.
-      return resetView(Boolean(snapshot?.pendingRevocation));
-    }
-
-    if (detail.reason === 'revoked') {
-      return resetView(true);
-    }
-
+    if (snapshot?.revoked || detail.reason === 'revoked') return resetView(true);
+    if (detail.reason === 'signed-out') return resetView(false);
     if (detail.reason === 'manual-disconnect') {
       return resetView(false);
     }
 
     if (detail.reason === 'transient-disconnect') {
-      if (state.revoked || isSnapshotRevoked(snapshot)) {
+      if (state.revoked) {
         return resetView(true);
       }
       if (!detail.retained || !detail.viewKey) {
@@ -146,7 +117,7 @@ export function createRemoteSessionController() {
     }
 
     if (detail.reason === 'session-changed') {
-      if (state.revoked || isSnapshotRevoked(snapshot)) {
+      if (state.revoked) {
         return resetView(true);
       }
       if (detail.retained && detail.viewKey) {
@@ -168,31 +139,23 @@ export function createRemoteSessionController() {
     }
 
     // detail.reason === 'connected'
-    if (isSnapshotRevoked(snapshot)) {
-      return resetView(true);
-    }
     const liveScope = detail.scope && !detail.scope.signal.aborted ? detail.scope : null;
     if (!liveScope) {
       return resetView(false);
     }
     const nextViewKey = carrier === 'mobile' && snapshot?.identity.status === 'signed-in'
       ? snapshot.identity.viewKey
-      : (detail.viewKey ?? snapshot?.webView?.viewKey ?? liveScope.viewKey);
+      : detail.viewKey;
+    if (!nextViewKey) return resetView(false);
     return applyAdmittedView(nextViewKey, liveScope, false, accountId);
   }
 
   function syncSnapshot(
     snapshot: NimiAppSessionSnapshot | null | undefined,
-    shellScope: NimiAppScope | null | undefined,
     carrier?: NimiShellCarrier,
   ): RemoteViewState {
-    if (isExplicitSignedOut(snapshot)) {
-      return resetView(false);
-    }
-
-    if (isSnapshotRevoked(snapshot)) {
-      return resetView(true);
-    }
+    if (snapshot?.revoked) return resetView(true);
+    if (snapshot?.identity.status === 'signed-out') return resetView(false);
 
     if (!snapshot || snapshot.identity.status !== 'signed-in') {
       return resetView(state.revoked);
@@ -207,12 +170,10 @@ export function createRemoteSessionController() {
       return resetView(false);
     }
 
-    const rawScope = snapshot.runtime.status === 'connected'
-      ? (shellScope ?? snapshot.runtime.scope)
-      : (snapshot.webView?.scope ?? null);
+    const rawScope = snapshot.view?.scope;
     const liveScope = rawScope && !rawScope.signal.aborted ? rawScope : null;
 
-    if (state.revoked && !liveScope) {
+    if (state.revoked && snapshot.view && !liveScope) {
       return resetView(true);
     }
 
@@ -233,7 +194,7 @@ export function createRemoteSessionController() {
         nextViewKey = null;
       }
     } else {
-      nextViewKey = snapshot.webView?.viewKey ?? (liveScope ? liveScope.viewKey : null);
+      nextViewKey = snapshot.view?.viewKey ?? null;
     }
 
     if (!nextViewKey) {

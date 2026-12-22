@@ -154,7 +154,7 @@ function RemoteJevShell({ saveTrace }: { saveTrace?: SaveTrace }) {
           );
         };
         const sync = () => {
-          apply(sessionController.syncSnapshot(shell.snapshot, shell.scope, shell.bootstrap?.carrier));
+          apply(sessionController.syncSnapshot(shell.snapshot, shell.bootstrap?.carrier));
         };
         const onScopeChange = (event: NimiShellEvents['nimi:scope-change']) => {
           apply(sessionController.onScopeChange(event.detail, shell.snapshot, shell.bootstrap?.carrier));

@@ -1,6 +1,6 @@
 {
   "name": "jev-ultrafast",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Jev Ultrafast browser agent adapted as a Nimi desktop App: an Electron Host plus the App-owned Python worker.",
   "author": "Jev Ultrafast contributors",
@@ -45,16 +45,16 @@
     "@capacitor/core": "8.6.0",
     "@capacitor/app": "8.1.2",
     "@capacitor/browser": "8.0.5",
-    "@nimiplatform/app-shell": "^0.27.0",
+    "@nimiplatform/app-shell": "^0.28.0",
     "@nimiplatform/kit": "^0.27.0",
-    "@nimiplatform/sdk": "^0.27.0",
+    "@nimiplatform/sdk": "^0.27.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.0",
     "@electron/packager": "^20.3.0",
-    "@nimiplatform/app-tools": "^0.18.0",
+    "@nimiplatform/app-tools": "^0.18.1",
     "@nimiplatform/nimi-coding": "^0.7.1",
     "@types/node": "^24.19.2",
     "electron": "45.8.2",

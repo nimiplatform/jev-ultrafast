@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.1.5
+
+- Browser tasks check the current workspace when a connection changes. A revoked session can no longer start a new action.
+
 ## 0.1.4
 
 - Switch the decision or text-entry model in Nimi Center without replaying a browser action.
