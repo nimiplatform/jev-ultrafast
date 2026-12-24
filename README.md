@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/jev-ultrafast/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # Jev Ultrafast for Nimi
 
 Jev Ultrafast indexes the controls on a page and proposes a browser action. The desktop app owns the Python worker and a dedicated Chrome profile. You can inspect the same task on the PC, in the browser or on Android.
@@ -196,7 +202,7 @@ A completed automation run reports the model’s decision to stop. Check the res
 
 ## Support
 
-Report problems in this repository's issue tracker with the App version and the step that failed. Leave out
+Report problems in [Nimi Issues](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the step that failed. Leave out
 credentials and any page content you do not want to share.
 
 ---
